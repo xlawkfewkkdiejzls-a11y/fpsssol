@@ -396,10 +396,11 @@
   <script>
     const RESPAWN_SECONDS = 3.0;
 
-    // 업로드된 myinstants MP3 파일 매핑 (필요 시 파일명을 원하는 효과음에 맞게 교체하세요)
+    // 업로드된 myinstants MP3 파일 매핑 (snowBgm은 눈싸움/설원 모드 전용 BGM)
     const SOUND_FILES = {
       bgm1: 'myinstants.mp3',
       bgm2: 'myinstants-4.mp3',
+      snowBgm: 'snow_bgm.mp3',
       gunshot: 'myinstants-7.mp3',
       headshotHit: 'myinstants-9.mp3',
       headshotKill: 'myinstants-11.mp3',
@@ -419,6 +420,13 @@
     let lobbyBgmKey = 'bgm1';
     const loadout = { p: 'ar', s: 'hg', m: 'knife' };
 
+    function isSnowFight() { return mapName === 'winter'; }
+    function isTrainingRange() { return mapName === 'range'; }
+
+    function getCurrentBgmKey() {
+      return isSnowFight() ? 'snowBgm' : lobbyBgmKey;
+    }
+
     const DICT = {
       ko: {
         lobbyTitle: 'TACTICAL LOBBY',
@@ -431,7 +439,7 @@
         secUnit: '초',
         winTitle: 'VICTORY', loseTitle: 'DEFEAT', drawTitle: 'DRAW',
         statsFmt: (k, d, s) => `킬 ${k} · 데스 ${d} · 최대 연속 킬 ${s}`,
-        bgmDesc: key => mapName === 'winter' ? '설원 눈싸움 모드 활성화 중' : `선택된 BGM 슬롯: ${key.toUpperCase()}`,
+        bgmDesc: key => mapName === 'winter' ? '눈싸움 모드 전용 테마 BGM 재생 중' : `선택된 BGM 슬롯: ${key.toUpperCase()}`,
         weps: { ar: '소총 (AR)', sr: '저격총 (SR)', sg: '산탄총 (SG)', hg: '권총 (HG)', knife: '나이프', shovel: '삽', axe: '도끼', bat: '배트' },
         hudShort: { ar: 'AR', sr: 'SR', sg: 'SG', hg: 'HG', knife: 'KNIFE', shovel: 'SHOVEL', axe: 'AXE', bat: 'BAT', snowball: 'SNOWBALL' }
       },
@@ -446,7 +454,7 @@
         secUnit: 's',
         winTitle: 'VICTORY', loseTitle: 'DEFEAT', drawTitle: 'DRAW',
         statsFmt: (k, d, s) => `KILLS ${k} · DEATHS ${d} · BEST STREAK ${s}`,
-        bgmDesc: key => mapName === 'winter' ? 'Winter Snowball mode active' : `Selected BGM slot: ${key.toUpperCase()}`,
+        bgmDesc: key => mapName === 'winter' ? 'Snowball mode theme BGM active' : `Selected BGM slot: ${key.toUpperCase()}`,
         weps: { ar: 'Rifle (AR)', sr: 'Sniper (SR)', sg: 'Shotgun (SG)', hg: 'Pistol (HG)', knife: 'Knife', shovel: 'Shovel', axe: 'Axe', bat: 'Bat' },
         hudShort: { ar: 'AR', sr: 'SR', sg: 'SG', hg: 'HG', knife: 'KNIFE', shovel: 'SHOVEL', axe: 'AXE', bat: 'BAT', snowball: 'SNOWBALL' }
       }
@@ -1085,7 +1093,7 @@
       state = 'LOBBY';
       applyLobbyMode();
       applyLanguage(cfg.lang);
-      startBgm(lobbyBgmKey);
+      startBgm(getCurrentBgmKey());
     }
 
     document.getElementById('pick-pc-btn').onclick = () => enterLobbyWithPlatform('pc');
@@ -1111,11 +1119,12 @@
       mapName = b.dataset.map;
       updateBgmDesc();
       if (state === 'LOBBY') applyLobbyMode();
+      if (state === 'LOBBY' || state === 'PLAY') startBgm(getCurrentBgmKey());
     });
     bindBtns('bgm-group', b => {
       lobbyBgmKey = b.dataset.bgm;
       updateBgmDesc();
-      if (state === 'LOBBY' || state === 'PLAY') startBgm(lobbyBgmKey);
+      if (state === 'LOBBY' || state === 'PLAY') startBgm(getCurrentBgmKey());
     });
     bindBtns('p-group', b => {
       loadout.p = b.dataset.w; syncLobbyGun();
@@ -1183,7 +1192,7 @@
       if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
       applyLobbyMode();
       applyLanguage(cfg.lang);
-      startBgm(lobbyBgmKey);
+      startBgm(getCurrentBgmKey());
     }
 
     document.getElementById('resume-btn').onclick = () => closePauseMenu(true);
@@ -1203,7 +1212,7 @@
       this.innerText = cfg.voice ? 'ON' : 'OFF';
       this.classList.toggle('active', cfg.voice);
       if (!cfg.voice) stopBgm();
-      else if (state === 'LOBBY' || state === 'PLAY') startBgm(lobbyBgmKey);
+      else if (state === 'LOBBY' || state === 'PLAY') startBgm(getCurrentBgmKey());
     };
     document.getElementById('sens-range').oninput = function() {
       cfg.sens = parseFloat(this.value);
@@ -1242,9 +1251,6 @@
       muzzleLight.position.copy(worldMuzzle);
       muzzleLight.intensity = 2.8;
     }
-
-    function isSnowFight() { return mapName === 'winter'; }
-    function isTrainingRange() { return mapName === 'range'; }
 
     function activeKey() {
       if (isTrainingRange()) return pState.rangeWep || 'ar';
@@ -2182,7 +2188,7 @@
       state = 'PLAY'; lastT = performance.now();
       updatePlatformUi();
 
-      startBgm(lobbyBgmKey);
+      startBgm(getCurrentBgmKey());
       if (!isMobileMode() && renderer.domElement.requestPointerLock) renderer.domElement.requestPointerLock();
     };
 

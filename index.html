@@ -415,7 +415,7 @@ function setBgmStatus(text, color = '#38bdf8') {
   if (el) { el.innerText = text; el.style.color = color; }
 }
 
-/* ====== 오디오 사전 로딩 및 재생 시스템 ====== */
+/* ====== 오디오 파일 직접 재생 시스템 ====== */
 let audioCtx = null;
 let bgmAudio = null;
 let activeBufferBgm = null;
@@ -498,49 +498,13 @@ function playDecodedBuffer(url, volume = 1.0, loop = false) {
   return { source, gain };
 }
 
-function playSynthEffect(key) {
-  const ctx = ensureAudioContext();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.connect(gain); gain.connect(ctx.destination);
-
-  if (key.includes('fire')) {
-    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, now); osc.frequency.exponentialRampToValueAtTime(48, now + 0.09);
-    gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-    osc.start(now); osc.stop(now + 0.09);
-  } else if (key.includes('headshot')) {
-    osc.type = 'triangle'; osc.frequency.setValueAtTime(980, now); osc.frequency.exponentialRampToValueAtTime(1480, now + 0.12);
-    gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
-    osc.start(now); osc.stop(now + 0.13);
-  } else {
-    osc.type = 'sine'; osc.frequency.setValueAtTime(360, now); osc.frequency.exponentialRampToValueAtTime(140, now + 0.1);
-    gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-    osc.start(now); osc.stop(now + 0.1);
-  }
-}
-
-function speakLine(text, lang = 'en-US') {
-  if (!cfg.voice || !text || !('speechSynthesis' in window)) return;
-  try {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang; u.rate = 1.1; u.volume = 0.85;
-    window.speechSynthesis.speak(u);
-  } catch (_) {}
-}
-
-function playSoundFileOrFallback(key, fallbackText, lang = 'en-US', volume = 1.0) {
+function playSoundFile(key, volume = 1.0) {
   if (!cfg.voice) return;
   ensureAudioContext();
   const candidates = SOUND_FILES[key] || [];
 
   const tryNext = idx => {
-    if (idx >= candidates.length) {
-      playSynthEffect(key);
-      if (fallbackText) speakLine(fallbackText, lang);
-      return;
-    }
+    if (idx >= candidates.length) return;
     const fileName = candidates[idx];
     const url = resolveSoundUrl(fileName);
     preloadSingleSoundFile(fileName);
@@ -557,11 +521,11 @@ function playSoundFileOrFallback(key, fallbackText, lang = 'en-US', volume = 1.0
 }
 
 function playHeadshotHitSfx() {
-  playSoundFileOrFallback('headshot_hit', '', 'en-US', 1.0);
+  playSoundFile('headshot_hit', 1.0);
 }
 
 function playHeadshotKillSounds() {
-  playSoundFileOrFallback('headshot_kill', 'Headshot', 'en-US', 1.0);
+  playSoundFile('headshot_kill', 1.0);
 }
 
 function startBgm(key = lobbyBgmKey) {
@@ -582,7 +546,7 @@ function startBgm(key = lobbyBgmKey) {
 
   const tryBgmFile = idx => {
     if (idx >= candidates.length) {
-      setBgmStatus(`파일 못 찾음: ${candidates[0] || key}`, '#f87171');
+      setBgmStatus(`파일 없음(404): ${candidates[0] || key}`, '#f87171');
       return;
     }
     if (!cfg.voice || currentBgmKey !== key) return;
@@ -601,8 +565,6 @@ function startBgm(key = lobbyBgmKey) {
       }
       return false;
     };
-
-    if (playViaBuffer()) return;
 
     const a = new Audio(url);
     a.preload = 'auto';
@@ -1534,14 +1496,14 @@ function onPlayerKill(victimName, byGrenade, isHeadshot = false) {
   const tag = byGrenade ? ' [수류탄]' : (isHeadshot ? ' [HS]' : '');
   pushFeed(`나 -> ${victimName}${tag}`);
   if (byGrenade) {
-    playSoundFileOrFallback('grenade_kill', 'Grenade kill');
+    playSoundFile('grenade_kill', 1.0);
     showCall('GRENADE KILL!');
   } else if (isHeadshot) {
     playHeadshotKillSounds();
     showCall(pState.streak > 1 ? `HEADSHOT // ${pState.streak} KILL!` : 'HEAD SHOT!');
   } else {
     const idx = Math.min(pState.streak, 8);
-    playSoundFileOrFallback(`kill${idx}`, idx === 1 ? 'First kill' : `${idx} kill`);
+    playSoundFile(`kill${idx}`, 1.0);
     showCall(idx === 1 ? 'FIRST KILL!' : `${idx} KILL!`);
   }
   if (!isTrainingRange() && bScore >= 30) finishGame();
@@ -1563,7 +1525,7 @@ function triggerBotRagdollDeath(bot, isHeadshot = false, impulseDir = null) {
   bot.muzzleFlash.visible = false; bot.flashTimer = 0; bot.throwAnimT = 0; bot.throwSpawned = false;
   const pushVec = impulseDir ? impulseDir.clone().normalize() : new THREE.Vector3(0, 0, -1);
   bot.ragdollVel.set(pushVec.x * 2.2, 2.6, pushVec.z * 2.2);
-  if (!isHeadshot) playSoundFileOrFallback('die', '');
+  if (!isHeadshot) playSoundFile('die', 1.0);
   onPlayerKill(`AI #${bot.id}`, false, isHeadshot);
 }
 
@@ -1575,7 +1537,7 @@ function damageBot(bot, dmg, opts = {}) {
   bot.hp -= dmg;
   if (bot.hp <= 0) {
     if (bot.isDummy) {
-      if (!isHeadshot) playSoundFileOrFallback('die', '');
+      if (!isHeadshot) playSoundFile('die', 1.0);
       bot.hp = 100; bot.mesh.position.copy(bot.spawnPos);
       onPlayerKill(bot.dummyName || `더미 #${bot.id}`, false, isHeadshot);
     } else {
@@ -1595,10 +1557,10 @@ function respawnPlayerAfterDown() {
 function damagePlayer(dmg, srcPos) {
   if (isTrainingRange() || pState.downTimer > 0) return;
   pState.hp -= dmg; refreshHud(); showHitDir(srcPos);
-  playSoundFileOrFallback('hit', "I'm hit");
+  playSoundFile('hit', 1.0);
   if (pState.hp <= 0) {
     pState.hp = 0; refreshHud();
-    playSoundFileOrFallback('die', '');
+    playSoundFile('die', 1.0);
     pState.streak = 0; pState.deathsCount++;
     pState.downTimer = RESPAWN_SECONDS; pState.downDuration = RESPAWN_SECONDS;
     firing = false; pState.ads = false; viewHolder.visible = false;
@@ -1617,7 +1579,7 @@ function fireCurrent() {
 
   if (w.snow) {
     pState.lastFire = now; pState.throwViewT = 0.34;
-    playSoundFileOrFallback('throw_sfx', '', 'ko-KR', 1.0);
+    playSoundFile('throw_sfx', 1.0);
     addRadarPing(pState.pos.x, pState.pos.z, '#bae6fd');
     const dir = new THREE.Vector3(0, 0.06, -1).normalize().applyQuaternion(camera.quaternion);
     spawnSnowball(camera.position.clone().addScaledVector(dir, 0.9), dir, 32, true);
@@ -1634,13 +1596,13 @@ function fireCurrent() {
     const kickPitch = k === 'sr' ? 0.055 : (k === 'sg' ? 0.042 : (k === 'hg' ? 0.024 : 0.015));
     pState.recoilPitch = Math.min(0.14, pState.recoilPitch + kickPitch);
     pState.recoilRoll = (Math.random() - 0.5) * (k === 'sr' ? 0.05 : 0.025);
-    if (k === 'sr') playSoundFileOrFallback('sr_fire', '', 'ko-KR', 1.0);
-    else playSoundFileOrFallback('ar_fire', '', 'ko-KR', 0.9);
+    if (k === 'sr') playSoundFile('sr_fire', 1.0);
+    else playSoundFile('ar_fire', 0.9);
   } else {
     pState.swingKey = k;
     pState.swingDur = k === 'bat' ? 0.42 : (k === 'knife' ? 0.22 : 0.34);
     pState.swingT = pState.swingDur;
-    playSoundFileOrFallback('melee_hit', '', 'ko-KR', 0.95);
+    playSoundFile('melee_hit', 0.95);
   }
   pState.lastFire = now;
 
@@ -1684,8 +1646,8 @@ function throwNade() {
   if (!isTrainingRange() && pState.grenades <= 0) return;
   if (!isTrainingRange()) pState.grenades--;
   refreshHud(); pState.throwViewT = 0.38;
-  playSoundFileOrFallback('throw_sfx', '', 'ko-KR', 1.0);
-  playSoundFileOrFallback('grenade_throw', 'Fire in the hole');
+  playSoundFile('throw_sfx', 1.0);
+  playSoundFile('grenade_throw', 1.0);
   addRadarPing(pState.pos.x, pState.pos.z, '#4ade80');
   const m = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
   m.position.copy(camera.position); scene.add(m);
@@ -1749,7 +1711,6 @@ function finishGame() {
   const t = document.getElementById('end-title'); t.innerText = label; t.style.color = col;
   document.getElementById('end-detail').innerText = `BLUE ${bScore} : ${rScore} RED`;
   document.getElementById('end-stats').innerText = `처치 ${pState.killsCount} | 사망 ${pState.deathsCount} | 최대 연속 킬 ${pState.maxStreak}`;
-  speakLine(label, 'ko-KR');
 }
 
 document.addEventListener('pointerlockchange', () => {
@@ -2134,13 +2095,13 @@ function loop() {
       if (g.mesh.position.y < 0.15) { g.mesh.position.y = 0.15; g.vel.y *= -0.4; }
       g.t -= dt;
       if (g.t <= 0) {
-        playSoundFileOrFallback('grenade_boom', '');
+        playSoundFile('grenade_boom', 1.0);
         const exp = g.mesh.position.clone();
         spawnImpactSparks(exp, 0xf97316, 14); addRadarPing(exp.x, exp.z, '#f97316');
         scene.remove(g.mesh); nades.splice(i, 1);
         bots.forEach(b => {
           if (b.isDead || b.mesh.position.distanceTo(exp) >= 8) return;
-          playSoundFileOrFallback('die', '');
+          playSoundFile('die', 1.0);
           if (b.isDummy) { b.hp = 100; b.mesh.position.copy(b.spawnPos); onPlayerKill(b.dummyName || `더미 #${b.id}`, true, false); }
           else {
             b.hp = 0; b.isDead = true; b.ragdollTimer = RESPAWN_SECONDS; b.ragdollDuration = RESPAWN_SECONDS;

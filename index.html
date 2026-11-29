@@ -148,6 +148,7 @@
     .modal-title { font-size: 20px; font-weight: 900; color: #38bdf8; text-align: center; }
     .set-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #cbd5e1; }
   </style>
+  <link rel="icon" href="data:," />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
@@ -207,13 +208,13 @@
         <div class="sec-title">1번 주무기</div>
         <div id="p-group" class="btn-row">
           <button class="btn active" data-w="ar">돌격소총 (M4A1)</button>
-          <button class="btn" data-w="sr">저격총 (TRG)</button>
+          <button class="btn" data-w="sr">저격총 (MSR)</button>
           <button class="btn" data-w="sg">산탄총</button>
         </div>
 
         <div class="sec-title">2번 보조무기</div>
         <div id="s-group" class="btn-row">
-          <button class="btn active" data-w="hg">권총</button>
+          <button class="btn active" data-w="hg">권총 (M9)</button>
         </div>
 
         <div class="sec-title">3번 근접무기</div>
@@ -345,37 +346,35 @@
 <script>
 const SOUND_FILES = {
   lobby_bgm_old: ['스페셜솔져 구버전 BGM.m4a'],
-  lobby_bgm_new: ['BGM_LOBBY.wav'],
-  winter_bgm: [
-    'BGM_MODE_SNOW_FIGHT-resources.assets-498.wav',
-    'BGM_MODE_SNOW_FIGHT-resources.assets-499.wav',
-    'BGM_MODE_SNOW_FIGHT-resources.assets-500.wav',
-    'BGM_MODE_SNOW_FIGHT-resources.assets-501.wav'
-  ],
-  ar_fire: ['FIRE_M4A1-resources.assets-291.wav'],
-  sr_fire: ['FIRE_TRG-resources.assets-449.wav'],
-  melee_hit: ['HitKnife-resources.assets-211.wav'],
-  headshot_hit: ['HEADSHOT-resources.assets-382.wav'],
-  headshot_kill: ['HeadShot-resources.assets-356.wav'],
-  kill1: ['Kill_1-resources.assets-375.wav'],
-  kill2: ['Kill_2-resources.assets-495.wav'],
-  kill3: ['Kill_3-resources.assets-373.wav'],
-  kill4: ['Kill_4-resources.assets-322.wav'],
-  kill5: ['Kill_5-resources.assets-383.wav'],
-  kill6: ['Kill_6-resources.assets-398.wav'],
-  kill7: ['Kill_7-resources.assets-411.wav'],
-  kill8: ['Kill_8-resources.assets-388.wav'],
-  grenade_kill: ['GrenadeKill-resources.assets-427.wav'],
-  grenade_throw: ['FireInTheHole-resources.assets-349.wav'],
-  grenade_boom: ['Explo_Grenade-resources.assets-446.wav'],
-  throw_sfx: ['THROW_GRENADE-resources.assets-485.wav'],
-  hit: ['Hit-resources.assets-477.wav'],
-  die: ['Die_1-resources.assets-447.wav']
+  lobby_bgm_new: ['BGM_Lobby-sharedassets2.assets.split0-359.wav'],
+  winter_bgm: ['BGM_MODE_SNOW_FIGHT-sharedassets2.assets.split0-746.wav'],
+  ar_fire: ['FIRE_M4A1-sharedassets2.assets.split0-531.wav'],
+  sr_fire: ['FIRE_MSR-sharedassets2.assets.split0-794.wav'],
+  hg_fire: ['FIRE_M9-sharedassets2.assets.split0-733.wav'],
+  axe_fire: ['FIRE_HATCHET-sharedassets2.assets.split0-797.wav'],
+  bat_fire: ['FIRE_LOLLIPOP-sharedassets2.assets.split0-713.wav'],
+  melee_hit: ['HitKnife-sharedassets2.assets.split0-759.wav'],
+  headshot_hit: ['EFFECT_HEADSHOT_HIT_0-sharedassets2.assets.split0-432.wav'],
+  headshot_kill: ['MALE_KILL_HEADSHOT_0-sharedassets2.assets.split0-497.wav'],
+  kill1: ['MALE_KILL_FIREST_0-sharedassets2.assets.split0-503.wav', 'kill_haha.mp3'],
+  kill2: ['kill_double.mp3'],
+  kill3: ['kill_multi.mp3'],
+  kill4: ['kill_great.mp3'],
+  kill5: ['kill_special.mp3'],
+  kill6: ['kill_godsend.mp3'],
+  kill7: ['kill_unbelievable.mp3'],
+  kill8: ['kill_unbelievable.mp3'],
+  grenade_kill: ['kill_grenade.mp3'],
+  grenade_throw: ['MALE_RADIO_GRENADE_1-sharedassets2.assets.split0-417.wav'],
+  grenade_boom: ['EXPLORE_GRENADE-sharedassets2.assets.split0-365.wav'],
+  throw_sfx: ['Grenade_Throw-sharedassets2.assets.split0-448.wav'],
+  hit: ['MALE_HIT_1-sharedassets2.assets.split0-386.wav'],
+  die: ['MALE_DIE_1-sharedassets2.assets.split0-817.wav']
 };
 
 const BGM_LABELS = {
   lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
-  lobby_bgm_new: 'BGM_LOBBY.wav',
+  lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
   none: '배경음 꺼짐'
 };
 
@@ -1313,7 +1312,7 @@ const WEPS = {
   ar: { name: '돌격소총', dmg: 26, rate: 115, mag: 30, pool: 120, auto: true, range: 110, col: 0x334155 },
   sr: { name: '저격총', dmg: 100, rate: 1050, mag: 5, pool: 25, auto: false, range: 180, col: 0x166534 },
   sg: { name: '산탄총', dmg: 18, pellets: 7, rate: 720, mag: 8, pool: 32, auto: false, range: 30, col: 0x475569 },
-  hg: { name: '권총', dmg: 38, rate: 250, mag: 7, pool: 42, auto: false, range: 70, col: 0x94a3b8 },
+  hg: { name: '권총 (M9)', dmg: 38, rate: 250, mag: 7, pool: 42, auto: false, range: 70, col: 0x94a3b8 },
   knife: { name: '칼', dmg: 55, rate: 320, melee: true, range: 3.6, col: 0xcbd5e1 },
   shovel: { name: '삽', dmg: 75, rate: 520, melee: true, range: 4.2, col: 0x64748b },
   axe: { name: '도끼', dmg: 85, rate: 540, melee: true, range: 4.0, col: 0x991b1b },
@@ -1597,12 +1596,15 @@ function fireCurrent() {
     pState.recoilPitch = Math.min(0.14, pState.recoilPitch + kickPitch);
     pState.recoilRoll = (Math.random() - 0.5) * (k === 'sr' ? 0.05 : 0.025);
     if (k === 'sr') playSoundFile('sr_fire', 1.0);
+    else if (k === 'hg') playSoundFile('hg_fire', 0.95);
     else playSoundFile('ar_fire', 0.9);
   } else {
     pState.swingKey = k;
     pState.swingDur = k === 'bat' ? 0.42 : (k === 'knife' ? 0.22 : 0.34);
     pState.swingT = pState.swingDur;
     playSoundFile('melee_hit', 0.95);
+    if (k === 'axe') playSoundFile('axe_fire', 0.95);
+    else if (k === 'bat') playSoundFile('bat_fire', 0.95);
   }
   pState.lastFire = now;
 

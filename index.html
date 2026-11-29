@@ -18,13 +18,13 @@
 
     .platform-grid { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
     .platform-card {
-      width: 210px; padding: 22px 18px; border-radius: 14px; background: rgba(15, 23, 42, 0.9);
+      width: 220px; padding: 22px 18px; border-radius: 14px; background: rgba(15, 23, 42, 0.9);
       border: 2px solid #334155; cursor: pointer; text-align: center; transition: 0.2s;
     }
     .platform-card:hover { border-color: #38bdf8; transform: translateY(-4px); box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25); }
     .platform-icon { font-size: 36px; margin-bottom: 10px; }
     .platform-name { font-size: 18px; font-weight: 800; color: #f8fafc; margin-bottom: 6px; }
-    .platform-desc { font-size: 12px; color: #94a3b8; line-height: 1.4; }
+    .platform-desc { font-size: 12px; color: #94a3b8; line-height: 1.45; }
 
     /* 로비 화면 */
     #lobby-screen {
@@ -32,15 +32,15 @@
       background: linear-gradient(90deg, rgba(9, 13, 22, 0.92) 0%, rgba(9, 13, 22, 0.45) 55%, rgba(9, 13, 22, 0.85) 100%);
       pointer-events: none;
     }
-    .lobby-top { display: flex; justify-content: space-between; align-items: center; width: 100%; pointer-events: auto; }
+    .lobby-top { display: flex; justify-content: space-between; align-items: center; width: 100%; pointer-events: auto; gap: 8px; flex-wrap: wrap; }
     .lobby-badge { background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #38bdf8; }
     .lobby-body { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; flex: 1; padding: 14px 0; gap: 16px; }
     .lobby-panel {
-      width: 340px; max-width: 100%; background: rgba(15, 23, 42, 0.88); border: 1px solid #334155;
+      width: 356px; max-width: 100%; background: rgba(15, 23, 42, 0.88); border: 1px solid #334155;
       border-radius: 14px; padding: 16px; pointer-events: auto; backdrop-filter: blur(8px);
       max-height: 76vh; overflow-y: auto;
     }
-    .sec-title { font-size: 12px; font-weight: 800; color: #38bdf8; letter-spacing: 1px; margin: 10px 0 6px; text-transform: uppercase; }
+    .sec-title { font-size: 12px; font-weight: 800; color: #38bdf8; letter-spacing: 0.8px; margin: 11px 0 6px; text-transform: uppercase; }
     .sec-title:first-child { margin-top: 0; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .btn {
@@ -107,7 +107,7 @@
     #range-bar {
       position: absolute; bottom: 86px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; padding: 6px 12px;
-      border-radius: 8px; font-size: 11px; color: #cbd5e1; display: none; gap: 8px;
+      border-radius: 8px; font-size: 11px; color: #cbd5e1; display: none; gap: 8px; white-space: nowrap;
     }
 
     /* 사망 부활 카운트다운 */
@@ -143,10 +143,10 @@
     /* 모달 */
     .modal-box {
       background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 22px;
-      width: 340px; max-width: 92vw; display: flex; flex-direction: column; gap: 12px;
+      width: 350px; max-width: 92vw; display: flex; flex-direction: column; gap: 12px;
     }
     .modal-title { font-size: 20px; font-weight: 900; color: #38bdf8; text-align: center; }
-    .set-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #cbd5e1; }
+    .set-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #cbd5e1; gap: 8px; }
   </style>
   <link rel="icon" href="data:," />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -156,17 +156,17 @@
   <!-- 1. 플랫폼 선택 화면 -->
   <div id="loading-screen" class="overlay">
     <div class="title">SPECIAL SOLDIER 3D</div>
-    <div class="subtitle">플레이할 환경을 선택하면 전체화면과 오디오가 준비됩니다</div>
+    <div id="platform-subtitle" class="subtitle">플레이할 환경을 선택하면 전체화면과 오디오가 준비됩니다</div>
     <div class="platform-grid">
       <div id="pick-pc-btn" class="platform-card">
         <div class="platform-icon">🖥️</div>
-        <div class="platform-name">PC 모드</div>
-        <div class="platform-desc">전체화면 · 마우스 조준 · WASD 이동<br>1~3 무기 · R 재장전 · G 수류탄</div>
+        <div id="pc-card-name" class="platform-name">PC 모드</div>
+        <div id="pc-card-desc" class="platform-desc">전체화면 · 마우스 조준 · WASD 이동<br>1~3 무기 · R 재장전 · G 수류탄</div>
       </div>
       <div id="pick-mobile-btn" class="platform-card">
         <div class="platform-icon">📱</div>
-        <div class="platform-name">모바일 모드</div>
-        <div class="platform-desc">전체화면 · 가상 조이스틱 · 화면 드래그<br>터치 사격 및 전용 액션 버튼</div>
+        <div id="mobile-card-name" class="platform-name">모바일 모드</div>
+        <div id="mobile-card-desc" class="platform-desc">전체화면 · 가상 조이스틱 · 화면 드래그<br>터치 사격 및 전용 액션 버튼</div>
       </div>
     </div>
   </div>
@@ -178,51 +178,59 @@
         <div id="lobby-motion-badge" class="lobby-badge">SOLDIER // COMBAT STANCE</div>
         <div id="bgm-status-badge" class="lobby-badge" style="color:#fbbf24;">BGM 대기 중</div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button id="platform-switch-btn" class="btn">모드 전환</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="platform-switch-btn" class="btn">🖥️ PC 모드</button>
         <button id="open-set-btn" class="btn">⚙️ 설정</button>
       </div>
     </div>
 
     <div class="lobby-body">
       <div class="lobby-panel">
-        <div class="sec-title">전장 맵 선택</div>
+        <div id="lbl-lang" class="sec-title">언어 / LANGUAGE</div>
+        <div id="lang-group" class="btn-row">
+          <button class="btn active" data-lang="ko">한국어</button>
+          <button class="btn" data-lang="en">English</button>
+          <button class="btn" data-lang="zh">中文</button>
+          <button class="btn" data-lang="ja">日本語</button>
+        </div>
+
+        <div id="lbl-map" class="sec-title">전장 맵 선택</div>
         <div id="map-group" class="btn-row">
-          <button class="btn active" data-map="winter">겨울 눈싸움</button>
-          <button class="btn" data-map="desert">사막 유적</button>
-          <button class="btn" data-map="basement">지하 벙커</button>
-          <button class="btn" data-map="station">지하철역</button>
-          <button class="btn" data-map="house">저택 내부</button>
-          <button class="btn" data-map="range">사격 훈련장</button>
+          <button class="btn active" data-map="winter"></button>
+          <button class="btn" data-map="desert"></button>
+          <button class="btn" data-map="basement"></button>
+          <button class="btn" data-map="station"></button>
+          <button class="btn" data-map="house"></button>
+          <button class="btn" data-map="range"></button>
         </div>
-        <div id="map-desc" class="info-box">눈덩이를 던져 상대를 맞추는 겨울 특집 눈싸움 모드입니다.</div>
+        <div id="map-desc" class="info-box"></div>
 
-        <div class="sec-title">로비 배경음 (BGM)</div>
+        <div id="lbl-bgm" class="sec-title">로비 배경음 (BGM)</div>
         <div id="bgm-group" class="btn-row">
-          <button class="btn active" data-bgm="lobby_bgm_old">구버전 로비</button>
-          <button class="btn" data-bgm="lobby_bgm_new">신버전 로비</button>
-          <button class="btn" data-bgm="none">끄기</button>
+          <button class="btn active" data-bgm="lobby_bgm_old"></button>
+          <button class="btn" data-bgm="lobby_bgm_new"></button>
+          <button class="btn" data-bgm="none"></button>
         </div>
-        <div id="bgm-desc" class="info-box">스페셜솔져 구버전 BGM.m4a</div>
+        <div id="bgm-desc" class="info-box"></div>
 
-        <div class="sec-title">1번 주무기</div>
+        <div id="lbl-p" class="sec-title">1번 주무기</div>
         <div id="p-group" class="btn-row">
-          <button class="btn active" data-w="ar">돌격소총 (M4A1)</button>
-          <button class="btn" data-w="sr">저격총 (MSR)</button>
-          <button class="btn" data-w="sg">산탄총</button>
+          <button class="btn active" data-w="ar"></button>
+          <button class="btn" data-w="sr"></button>
+          <button class="btn" data-w="sg"></button>
         </div>
 
-        <div class="sec-title">2번 보조무기</div>
+        <div id="lbl-s" class="sec-title">2번 보조무기</div>
         <div id="s-group" class="btn-row">
-          <button class="btn active" data-w="hg">권총 (M9)</button>
+          <button class="btn active" data-w="hg"></button>
         </div>
 
-        <div class="sec-title">3번 근접무기</div>
+        <div id="lbl-m" class="sec-title">3번 근접무기</div>
         <div id="m-group" class="btn-row">
-          <button class="btn active" data-w="knife">칼</button>
-          <button class="btn" data-w="shovel">삽</button>
-          <button class="btn" data-w="axe">도끼</button>
-          <button class="btn" data-w="bat">야구배트</button>
+          <button class="btn active" data-w="knife"></button>
+          <button class="btn" data-w="shovel"></button>
+          <button class="btn" data-w="axe"></button>
+          <button class="btn" data-w="bat"></button>
         </div>
       </div>
 
@@ -262,7 +270,7 @@
     <div id="dir-w" class="hit-dir"></div>
     <div id="dir-e" class="hit-dir"></div>
 
-    <div id="range-bar">숫자키 [1]돌격 [2]저격 [3]산탄 [4]권총 [5]칼 [6]삽 [7]도끼 [8]배트 [9]눈덩이</div>
+    <div id="range-bar"></div>
 
     <div class="hud-bottom">
       <div class="status-card">
@@ -277,17 +285,17 @@
     </div>
 
     <div id="death-respawn-box">
-      <div class="death-title">전사했습니다</div>
-      <div class="death-sub">부활까지 <span id="death-countdown-num">3.0초</span></div>
+      <div id="death-title-txt" class="death-title">전사했습니다</div>
+      <div class="death-sub"><span id="death-sub-prefix">부활까지</span> <span id="death-countdown-num">3.0초</span></div>
     </div>
 
     <!-- 모바일 터치 UI -->
     <div id="mobile-controls">
       <button id="mobile-pause-btn">⏸ 일시정지</button>
       <div id="mobile-slot-bar">
-        <button class="m-slot-btn active" data-mslot="1">1 주무기</button>
-        <button class="m-slot-btn" data-mslot="2">2 권총</button>
-        <button class="m-slot-btn" data-mslot="3">3 근접</button>
+        <button class="m-slot-btn active" data-mslot="1"></button>
+        <button class="m-slot-btn" data-mslot="2"></button>
+        <button class="m-slot-btn" data-mslot="3"></button>
       </div>
       <div id="joystick-zone"><div id="joystick-knob"></div></div>
       <div class="m-btn-cluster">
@@ -304,7 +312,7 @@
   <!-- 4. 일시정지 모달 -->
   <div id="pause-modal" class="overlay" style="display:none; z-index:30;">
     <div class="modal-box">
-      <div class="modal-title">일시정지</div>
+      <div id="pause-title-txt" class="modal-title">일시정지</div>
       <button id="resume-btn" class="btn active" style="padding:12px;">계속하기</button>
       <button id="pause-set-btn" class="btn" style="padding:12px;">⚙️ 환경 설정</button>
       <button id="pause-menu-btn" class="btn" style="padding:12px; color:#fca5a5;">로비로 나가기</button>
@@ -314,21 +322,30 @@
   <!-- 5. 설정 모달 -->
   <div id="settings-modal" class="overlay" style="display:none; z-index:40;">
     <div class="modal-box">
-      <div class="modal-title">환경 설정</div>
+      <div id="set-title-txt" class="modal-title">환경 설정</div>
       <div class="set-row">
-        <span>사운드 / BGM</span>
-        <button id="voice-btn" class="btn active">ON</button>
-      </div>
-      <div class="set-row">
-        <span>그래픽 품질</span>
-        <select id="gfx-sel" class="btn">
-          <option value="high">높음</option>
-          <option value="med" selected>중간</option>
-          <option value="low">낮음</option>
+        <span id="set-lang-label">언어 / Language</span>
+        <select id="lang-sel" class="btn">
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
         </select>
       </div>
       <div class="set-row">
-        <span>시점 감도 (<span id="sens-num">1.0</span>)</span>
+        <span id="set-voice-label">사운드 / BGM</span>
+        <button id="voice-btn" class="btn active">ON</button>
+      </div>
+      <div class="set-row">
+        <span id="set-gfx-label">그래픽 품질</span>
+        <select id="gfx-sel" class="btn">
+          <option value="high" id="gfx-opt-high">높음</option>
+          <option value="med" id="gfx-opt-med" selected>중간</option>
+          <option value="low" id="gfx-opt-low">낮음</option>
+        </select>
+      </div>
+      <div class="set-row">
+        <span><span id="set-sens-label">시점 감도</span> (<span id="sens-num">1.0</span>)</span>
         <input id="sens-range" type="range" min="0.3" max="2.5" step="0.1" value="1.0" />
       </div>
       <button id="close-set-btn" class="btn active" style="padding:10px; margin-top:6px;">확인</button>
@@ -344,6 +361,373 @@
   </div>
 
 <script>
+const I18N = {
+  ko: {
+    htmlLang: 'ko',
+    platformSubtitle: '플레이할 환경을 선택하면 전체화면과 오디오가 준비됩니다',
+    pcName: 'PC 모드',
+    pcDesc: '전체화면 · 마우스 조준 · WASD 이동<br>1~3 무기 · R 재장전 · G 수류탄',
+    mobileName: '모바일 모드',
+    mobileDesc: '전체화면 · 가상 조이스틱 · 화면 드래그<br>터치 사격 및 전용 액션 버튼',
+    pcBtn: '🖥️ PC 모드',
+    mobileBtn: '📱 모바일 모드',
+    setBtn: '⚙️ 설정',
+    lblLang: '언어 / LANGUAGE',
+    lblMap: '전장 맵 선택',
+    lblBgm: '로비 배경음 (BGM)',
+    lblP: '1번 주무기',
+    lblS: '2번 보조무기',
+    lblM: '3번 근접무기',
+    startBtn: '전투 시작',
+    maps: { winter: '겨울 눈싸움', desert: '사막 유적', basement: '지하 벙커', station: '지하철역', house: '저택 내부', range: '사격 훈련장' },
+    mapDescs: {
+      winter: '눈덩이를 던져 상대를 맞추는 겨울 특집 눈싸움 모드입니다.',
+      desert: '모래 언덕과 바위 엄폐물이 배치된 사막 전장입니다.',
+      basement: '기둥과 드럼통 사이에서 근접전이 벌어지는 지하 벙커입니다.',
+      station: '열차와 승강장을 사이에 두고 교전하는 지하철역 맵입니다.',
+      house: '실내 가구와 복도를 활용하는 저택 내부 전장입니다.',
+      range: '모든 무기와 눈덩이를 탄약 무제한으로 연습하는 사격 훈련장입니다.'
+    },
+    bgms: { lobby_bgm_old: '구버전 로비', lobby_bgm_new: '신버전 로비', none: '끄기' },
+    bgmLabels: {
+      lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
+      lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
+      none: '배경음 꺼짐'
+    },
+    bgmWaiting: 'BGM 대기 중',
+    bgmOff: 'BGM 꺼짐',
+    bgmLoading: f => `불러오는 중: ${f}`,
+    bgmMissing: f => `파일 없음(404): ${f}`,
+    bgmPlaying: f => `재생 중 ♪ ${f}`,
+    weps: {
+      ar: '돌격소총 (M4A1)',
+      sr: '저격총 (MSR)',
+      sg: '산탄총',
+      hg: '권총 (M9)',
+      knife: '칼',
+      shovel: '삽',
+      axe: '도끼',
+      bat: '야구배트',
+      snowball: '눈덩이 (SNOWBALL)'
+    },
+    hudShort: { ar: '돌격소총', sr: '저격총', sg: '산탄총', hg: '권총 (M9)', knife: '칼', shovel: '삽', axe: '도끼', bat: '야구배트', snowball: '눈덩이 (SNOWBALL)' },
+    rangeBar: '숫자키 [1]돌격 [2]저격 [3]산탄 [4]권총 [5]칼 [6]삽 [7]도끼 [8]배트 [9]눈덩이',
+    rangeRightHud: '훈련장 모드',
+    infiniteTime: '무제한',
+    infiniteMelee: '∞ (근접)',
+    infiniteSnow: '∞ 눈덩이',
+    grenadeLabel: n => `수류탄: ${n}`,
+    grenadeInf: '수류탄: ∞',
+    me: '나',
+    botPrefix: 'AI',
+    dummyPrefix: '더미',
+    grenadeTag: '[수류탄]',
+    hsTag: '[HS]',
+    deathTitle: '전사했습니다',
+    deathPrefix: '부활까지',
+    secUnit: '초',
+    mSlots: { 1: '1 주무기', 2: '2 권총', 3: '3 근접' },
+    mPause: '⏸ 일시정지',
+    mAds: '조준',
+    mReload: '장전',
+    mNade: '수류탄',
+    mFire: '발사',
+    mJump: '점프',
+    mCrouch: '앉기',
+    pauseTitle: '일시정지',
+    resumeBtn: '계속하기',
+    pauseSetBtn: '⚙️ 환경 설정',
+    pauseMenuBtn: '로비로 나가기',
+    setTitle: '환경 설정',
+    setLang: '언어 / Language',
+    setVoice: '사운드 / BGM',
+    setGfx: '그래픽 품질',
+    gfxHigh: '높음',
+    gfxMed: '중간',
+    gfxLow: '낮음',
+    setSens: '시점 감도',
+    okBtn: '확인',
+    winTitle: '이겼습니다',
+    loseTitle: '졌습니다',
+    drawTitle: '비겼습니다',
+    statsFmt: (k, d, s) => `처치 ${k} | 사망 ${d} | 최대 연속 킬 ${s}`,
+    returnLobbyBtn: '로비로 돌아가기'
+  },
+  en: {
+    htmlLang: 'en',
+    platformSubtitle: 'Select your platform to enable fullscreen and audio',
+    pcName: 'PC Mode',
+    pcDesc: 'Fullscreen · Mouse Aim · WASD Move<br>1~3 Weapons · R Reload · G Grenade',
+    mobileName: 'Mobile Mode',
+    mobileDesc: 'Fullscreen · Virtual Stick · Touch Drag<br>Touch Fire & Action Buttons',
+    pcBtn: '🖥️ PC Mode',
+    mobileBtn: '📱 Mobile Mode',
+    setBtn: '⚙️ Settings',
+    lblLang: 'LANGUAGE / 언어',
+    lblMap: 'SELECT MAP',
+    lblBgm: 'LOBBY BGM',
+    lblP: 'PRIMARY WEAPON (1)',
+    lblS: 'SECONDARY WEAPON (2)',
+    lblM: 'MELEE WEAPON (3)',
+    startBtn: 'START MATCH',
+    maps: { winter: 'Winter Snowball', desert: 'Desert Ruins', basement: 'Sub Bunker', station: 'Subway Station', house: 'Safe House', range: 'Shooting Range' },
+    mapDescs: {
+      winter: 'Seasonal snowball fight mode where you throw snowballs at rivals.',
+      desert: 'Desert arena featuring sand dunes and rock cover.',
+      basement: 'Close-quarters underground bunker with pillars and drums.',
+      station: 'Subway platform arena built around a train car and tracks.',
+      house: 'Indoor house layout with furniture, rugs, and corridors.',
+      range: 'Practice every weapon and snowball with unlimited ammo.'
+    },
+    bgms: { lobby_bgm_old: 'Classic Lobby', lobby_bgm_new: 'New Lobby', none: 'Off' },
+    bgmLabels: {
+      lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
+      lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
+      none: 'BGM Off'
+    },
+    bgmWaiting: 'BGM Standby',
+    bgmOff: 'BGM Off',
+    bgmLoading: f => `Loading: ${f}`,
+    bgmMissing: f => `Missing (404): ${f}`,
+    bgmPlaying: f => `Playing ♪ ${f}`,
+    weps: {
+      ar: 'Assault Rifle (M4A1)',
+      sr: 'Sniper Rifle (MSR)',
+      sg: 'Shotgun',
+      hg: 'Pistol (M9)',
+      knife: 'Knife',
+      shovel: 'Shovel',
+      axe: 'Axe',
+      bat: 'Baseball Bat',
+      snowball: 'Snowball'
+    },
+    hudShort: { ar: 'Assault Rifle', sr: 'Sniper Rifle', sg: 'Shotgun', hg: 'Pistol (M9)', knife: 'Knife', shovel: 'Shovel', axe: 'Axe', bat: 'Baseball Bat', snowball: 'Snowball' },
+    rangeBar: 'Keys [1]AR [2]SR [3]SG [4]HG [5]Knife [6]Shovel [7]Axe [8]Bat [9]Snowball',
+    rangeRightHud: 'TRAINING RANGE',
+    infiniteTime: 'UNLIMITED',
+    infiniteMelee: '∞ (MELEE)',
+    infiniteSnow: '∞ SNOWBALL',
+    grenadeLabel: n => `Grenades: ${n}`,
+    grenadeInf: 'Grenades: ∞',
+    me: 'You',
+    botPrefix: 'AI',
+    dummyPrefix: 'Dummy',
+    grenadeTag: '[NADE]',
+    hsTag: '[HS]',
+    deathTitle: 'YOU WERE ELIMINATED',
+    deathPrefix: 'Respawning in',
+    secUnit: 's',
+    mSlots: { 1: '1 Primary', 2: '2 Pistol', 3: '3 Melee' },
+    mPause: '⏸ Pause',
+    mAds: 'ADS',
+    mReload: 'Reload',
+    mNade: 'Nade',
+    mFire: 'FIRE',
+    mJump: 'Jump',
+    mCrouch: 'Crouch',
+    pauseTitle: 'PAUSED',
+    resumeBtn: 'Resume',
+    pauseSetBtn: '⚙️ Settings',
+    pauseMenuBtn: 'Back to Lobby',
+    setTitle: 'SETTINGS',
+    setLang: 'Language / 언어',
+    setVoice: 'Sound / BGM',
+    setGfx: 'Graphics Quality',
+    gfxHigh: 'High',
+    gfxMed: 'Medium',
+    gfxLow: 'Low',
+    setSens: 'Sensitivity',
+    okBtn: 'OK',
+    winTitle: 'VICTORY',
+    loseTitle: 'DEFEAT',
+    drawTitle: 'DRAW',
+    statsFmt: (k, d, s) => `Kills ${k} | Deaths ${d} | Best Streak ${s}`,
+    returnLobbyBtn: 'Return to Lobby'
+  },
+  zh: {
+    htmlLang: 'zh-CN',
+    platformSubtitle: '选择游玩设备后将自动进入全屏并准备音效',
+    pcName: 'PC 模式',
+    pcDesc: '全屏 · 鼠标瞄准 · WASD 移动<br>1~3 武器 · R 换弹 · G 手雷',
+    mobileName: '移动端模式',
+    mobileDesc: '全屏 · 虚拟摇杆 · 滑动视角<br>触屏开火与快捷操作键',
+    pcBtn: '🖥️ PC 模式',
+    mobileBtn: '📱 移动端模式',
+    setBtn: '⚙️ 设置',
+    lblLang: '语言 / LANGUAGE',
+    lblMap: '选择战场地图',
+    lblBgm: '大厅背景音乐 (BGM)',
+    lblP: '1号主武器',
+    lblS: '2号副武器',
+    lblM: '3号近战武器',
+    startBtn: '开始战斗',
+    maps: { winter: '冬季打雪仗', desert: '沙漠遗迹', basement: '地下地堡', station: '地铁站', house: '豪宅内部', range: '射击训练场' },
+    mapDescs: {
+      winter: '向对手投掷雪球的冬季特别打雪仗模式。',
+      desert: '分布着沙丘与岩石掩体的沙漠战场。',
+      basement: '在立柱与油桶之间展开近战的地下地堡。',
+      station: '围绕列车与站台交战的地铁站地图。',
+      house: '利用室内家具与走廊作战的豪宅地图。',
+      range: '无限弹药练习所有武器与雪球的射击训练场。'
+    },
+    bgms: { lobby_bgm_old: '经典大厅', lobby_bgm_new: '新版大厅', none: '关闭' },
+    bgmLabels: {
+      lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
+      lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
+      none: '背景音乐已关闭'
+    },
+    bgmWaiting: 'BGM 待机中',
+    bgmOff: 'BGM 已关闭',
+    bgmLoading: f => `加载中: ${f}`,
+    bgmMissing: f => `文件缺失(404): ${f}`,
+    bgmPlaying: f => `播放中 ♪ ${f}`,
+    weps: {
+      ar: '突击步枪 (M4A1)',
+      sr: '狙击步枪 (MSR)',
+      sg: '霰弹枪',
+      hg: '手枪 (M9)',
+      knife: '军刀',
+      shovel: '工兵铲',
+      axe: '战斧',
+      bat: '棒球棍',
+      snowball: '雪球 (SNOWBALL)'
+    },
+    hudShort: { ar: '突击步枪', sr: '狙击步枪', sg: '霰弹枪', hg: '手枪 (M9)', knife: '军刀', shovel: '工兵铲', axe: '战斧', bat: '棒球棍', snowball: '雪球' },
+    rangeBar: '数字键 [1]步枪 [2]狙击 [3]霰弹 [4]手枪 [5]军刀 [6]铲子 [7]战斧 [8]球棒 [9]雪球',
+    rangeRightHud: '训练场模式',
+    infiniteTime: '无限制',
+    infiniteMelee: '∞ (近战)',
+    infiniteSnow: '∞ 雪球',
+    grenadeLabel: n => `手雷: ${n}`,
+    grenadeInf: '手雷: ∞',
+    me: '我',
+    botPrefix: 'AI',
+    dummyPrefix: '靶子',
+    grenadeTag: '[手雷]',
+    hsTag: '[爆头]',
+    deathTitle: '你已阵亡',
+    deathPrefix: '复活倒计时',
+    secUnit: '秒',
+    mSlots: { 1: '1 主武器', 2: '2 手枪', 3: '3 近战' },
+    mPause: '⏸ 暂停',
+    mAds: '瞄准',
+    mReload: '换弹',
+    mNade: '手雷',
+    mFire: '开火',
+    mJump: '跳跃',
+    mCrouch: '蹲伏',
+    pauseTitle: '已暂停',
+    resumeBtn: '继续游戏',
+    pauseSetBtn: '⚙️ 环境设置',
+    pauseMenuBtn: '返回大厅',
+    setTitle: '环境设置',
+    setLang: '语言 / Language',
+    setVoice: '音效 / BGM',
+    setGfx: '画质设置',
+    gfxHigh: '高',
+    gfxMed: '中',
+    gfxLow: '低',
+    setSens: '视角灵敏度',
+    okBtn: '确定',
+    winTitle: '胜利',
+    loseTitle: '失败',
+    drawTitle: '平局',
+    statsFmt: (k, d, s) => `击杀 ${k} | 阵亡 ${d} | 最高连杀 ${s}`,
+    returnLobbyBtn: '返回大厅'
+  },
+  ja: {
+    htmlLang: 'ja',
+    platformSubtitle: 'プレイ環境を選択すると全画面表示と音声が準備されます',
+    pcName: 'PC モード',
+    pcDesc: '全画面 · マウス照準 · WASD 移動<br>1~3 武器 · R リロード · G 手榴弾',
+    mobileName: 'モバイル モード',
+    mobileDesc: '全画面 · 仮想スティック · 画面ドラッグ<br>タッチ射撃と専用アクションボタン',
+    pcBtn: '🖥️ PC モード',
+    mobileBtn: '📱 モバイル モード',
+    setBtn: '⚙️ 設定',
+    lblLang: '言語 / LANGUAGE',
+    lblMap: 'マップ選択',
+    lblBgm: 'ロビー BGM',
+    lblP: '1. メイン武器',
+    lblS: '2. サブ武器',
+    lblM: '3. 近接武器',
+    startBtn: '出撃開始',
+    maps: { winter: '冬の雪合戦', desert: '砂漠の遺跡', basement: '地下バンカー', station: '地下鉄の駅', house: '邸宅内部', range: '射撃訓練場' },
+    mapDescs: {
+      winter: '雪玉を投げて相手を当てる冬季限定の雪合戦モードです。',
+      desert: '砂丘と岩の遮蔽物が配置された砂漠フィールドです。',
+      basement: '柱やドラム缶の間で近接戦が繰り広げられる地下バンカーです。',
+      station: '車両とホームを挟んで交戦する地下鉄駅マップです。',
+      house: '家具や廊下を活用する邸宅内部のフィールドです。',
+      range: '全武器と雪玉を弾薬無制限で練習できる射撃訓練場です。'
+    },
+    bgms: { lobby_bgm_old: '旧ロビー BGM', lobby_bgm_new: '新ロビー BGM', none: 'オフ' },
+    bgmLabels: {
+      lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
+      lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
+      none: 'BGM オフ'
+    },
+    bgmWaiting: 'BGM 待機中',
+    bgmOff: 'BGM オフ',
+    bgmLoading: f => `読み込み中: ${f}`,
+    bgmMissing: f => `ファイルなし(404): ${f}`,
+    bgmPlaying: f => `再生中 ♪ ${f}`,
+    weps: {
+      ar: 'アサルトライフル (M4A1)',
+      sr: 'スナイパーライフル (MSR)',
+      sg: 'ショットガン',
+      hg: 'ハンドガン (M9)',
+      knife: 'ナイフ',
+      shovel: 'シャベル',
+      axe: 'アックス',
+      bat: 'バット',
+      snowball: '雪玉 (SNOWBALL)'
+    },
+    hudShort: { ar: 'アサルトライフル', sr: 'スナイパーライフル', sg: 'ショットガン', hg: 'ハンドガン (M9)', knife: 'ナイフ', shovel: 'シャベル', axe: 'アックス', bat: 'バット', snowball: '雪玉' },
+    rangeBar: '数字キー [1]AR [2]SR [3]SG [4]HG [5]ナイフ [6]シャベル [7]斧 [8]バット [9]雪玉',
+    rangeRightHud: '訓練場モード',
+    infiniteTime: '無制限',
+    infiniteMelee: '∞ (近接)',
+    infiniteSnow: '∞ 雪玉',
+    grenadeLabel: n => `手榴弾: ${n}`,
+    grenadeInf: '手榴弾: ∞',
+    me: '自分',
+    botPrefix: 'AI',
+    dummyPrefix: 'ダミー',
+    grenadeTag: '[手榴弾]',
+    hsTag: '[HS]',
+    deathTitle: '倒されました',
+    deathPrefix: '復活まで',
+    secUnit: '秒',
+    mSlots: { 1: '1 メイン', 2: '2 拳銃', 3: '3 近接' },
+    mPause: '⏸ ポーズ',
+    mAds: '照準',
+    mReload: 'リロード',
+    mNade: '手榴弾',
+    mFire: '射撃',
+    mJump: 'ジャンプ',
+    mCrouch: 'しゃがむ',
+    pauseTitle: 'ポーズ中',
+    resumeBtn: '再開する',
+    pauseSetBtn: '⚙️ 環境設定',
+    pauseMenuBtn: 'ロビーへ戻る',
+    setTitle: '環境設定',
+    setLang: '言語 / Language',
+    setVoice: 'サウンド / BGM',
+    setGfx: 'グラフィック品質',
+    gfxHigh: '高',
+    gfxMed: '中',
+    gfxLow: '低',
+    setSens: '視点感度',
+    okBtn: 'OK',
+    winTitle: '勝利しました',
+    loseTitle: '敗北しました',
+    drawTitle: '引き分け',
+    statsFmt: (k, d, s) => `撃破 ${k} | 撃破され ${d} | 最大連続キル ${s}`,
+    returnLobbyBtn: 'ロビーへ戻る'
+  }
+};
+
 const SOUND_FILES = {
   lobby_bgm_old: ['스페셜솔져 구버전 BGM.m4a'],
   lobby_bgm_new: ['BGM_Lobby-sharedassets2.assets.split0-359.wav'],
@@ -372,22 +756,7 @@ const SOUND_FILES = {
   die: ['MALE_DIE_1-sharedassets2.assets.split0-817.wav']
 };
 
-const BGM_LABELS = {
-  lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
-  lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
-  none: '배경음 꺼짐'
-};
-
-const MAP_DESCS = {
-  winter: '눈덩이를 던져 상대를 맞추는 겨울 특집 눈싸움 모드입니다.',
-  desert: '모래 언덕과 바위 엄폐물이 배치된 사막 전장입니다.',
-  basement: '기둥과 드럼통 사이에서 근접전이 벌어지는 지하 벙커입니다.',
-  station: '열차와 승강장을 사이에 두고 교전하는 지하철역 맵입니다.',
-  house: '실내 가구와 복도를 활용하는 저택 내부 전장입니다.',
-  range: '모든 무기와 눈덩이를 탄약 무제한으로 연습하는 사격 훈련장입니다.'
-};
-
-let cfg = { voice: true, gfx: 'med', sens: 1.0 };
+let cfg = { voice: true, gfx: 'med', sens: 1.0, lang: 'ko' };
 let lobbyBgmKey = 'lobby_bgm_old';
 let mapName = 'winter';
 let loadout = { p: 'ar', s: 'hg', m: 'knife' };
@@ -407,6 +776,10 @@ const pState = {
   pool: { ar: 120, sr: 25, sg: 32, hg: 42 }
 };
 
+function tDict() {
+  return I18N[cfg.lang] || I18N.ko;
+}
+
 function isMobileMode() { return platformMode === 'mobile'; }
 
 function requestAppFullscreen() {
@@ -423,11 +796,112 @@ function setBgmStatus(text, color = '#38bdf8') {
   if (el) { el.innerText = text; el.style.color = color; }
 }
 
+function applyLanguage(lang) {
+  cfg.lang = I18N[lang] ? lang : 'ko';
+  const d = tDict();
+  document.documentElement.lang = d.htmlLang;
+
+  document.querySelectorAll('#lang-group .btn').forEach(b => b.classList.toggle('active', b.dataset.lang === cfg.lang));
+  const langSel = document.getElementById('lang-sel');
+  if (langSel) langSel.value = cfg.lang;
+
+  document.getElementById('platform-subtitle').innerText = d.platformSubtitle;
+  document.getElementById('pc-card-name').innerText = d.pcName;
+  document.getElementById('pc-card-desc').innerHTML = d.pcDesc;
+  document.getElementById('mobile-card-name').innerText = d.mobileName;
+  document.getElementById('mobile-card-desc').innerHTML = d.mobileDesc;
+
+  document.getElementById('open-set-btn').innerText = d.setBtn;
+  document.getElementById('lbl-lang').innerText = d.lblLang;
+  document.getElementById('lbl-map').innerText = d.lblMap;
+  document.getElementById('lbl-bgm').innerText = d.lblBgm;
+  document.getElementById('lbl-p').innerText = d.lblP;
+  document.getElementById('lbl-s').innerText = d.lblS;
+  document.getElementById('lbl-m').innerText = d.lblM;
+  document.getElementById('start-match-btn').innerText = d.startBtn;
+
+  document.querySelectorAll('#map-group .btn').forEach(b => {
+    const m = b.dataset.map;
+    if (d.maps[m]) b.innerText = d.maps[m];
+  });
+  const mapDescEl = document.getElementById('map-desc');
+  if (mapDescEl) mapDescEl.innerText = d.mapDescs[mapName] || '';
+
+  document.querySelectorAll('#bgm-group .btn').forEach(b => {
+    const k = b.dataset.bgm;
+    if (d.bgms[k]) b.innerText = d.bgms[k];
+  });
+  updateBgmDesc();
+
+  document.querySelectorAll('#p-group .btn, #s-group .btn, #m-group .btn').forEach(b => {
+    const w = b.dataset.w;
+    if (d.weps[w]) b.innerText = d.weps[w];
+  });
+
+  document.getElementById('range-bar').innerText = d.rangeBar;
+  document.getElementById('death-title-txt').innerText = d.deathTitle;
+  document.getElementById('death-sub-prefix').innerText = d.deathPrefix;
+  document.getElementById('death-countdown-num').innerText = `${Math.max(0, pState.downTimer || RESPAWN_SECONDS).toFixed(1)}${d.secUnit}`;
+
+  document.querySelectorAll('#mobile-slot-bar .m-slot-btn').forEach(btn => {
+    const slotNum = parseInt(btn.dataset.mslot, 10);
+    if (d.mSlots[slotNum]) btn.innerText = d.mSlots[slotNum];
+  });
+  document.getElementById('mobile-pause-btn').innerText = d.mPause;
+  document.getElementById('m-ads-btn').innerText = d.mAds;
+  document.getElementById('m-reload-btn').innerText = d.mReload;
+  document.getElementById('m-nade-btn').innerText = d.mNade;
+  document.getElementById('m-fire-btn').innerText = d.mFire;
+  document.getElementById('m-jump-btn').innerText = d.mJump;
+  document.getElementById('m-crouch-btn').innerText = d.mCrouch;
+
+  document.getElementById('pause-title-txt').innerText = d.pauseTitle;
+  document.getElementById('resume-btn').innerText = d.resumeBtn;
+  document.getElementById('pause-set-btn').innerText = d.pauseSetBtn;
+  document.getElementById('pause-menu-btn').innerText = d.pauseMenuBtn;
+
+  document.getElementById('set-title-txt').innerText = d.setTitle;
+  document.getElementById('set-lang-label').innerText = d.setLang;
+  document.getElementById('set-voice-label').innerText = d.setVoice;
+  document.getElementById('set-gfx-label').innerText = d.setGfx;
+  document.getElementById('gfx-opt-high').innerText = d.gfxHigh;
+  document.getElementById('gfx-opt-med').innerText = d.gfxMed;
+  document.getElementById('gfx-opt-low').innerText = d.gfxLow;
+  document.getElementById('set-sens-label').innerText = d.setSens;
+  document.getElementById('close-set-btn').innerText = d.okBtn;
+  document.getElementById('lobby-return-btn').innerText = d.returnLobbyBtn;
+
+  updatePlatformUi();
+
+  if (state === 'PLAY') {
+    refreshHud();
+    const leftHud = document.getElementById('hud-left-score');
+    const rightHud = document.getElementById('hud-right-score');
+    if (isTrainingRange()) {
+      leftHud.innerHTML = `DUMMY HIT <span id="b-score">${bScore}</span>`;
+      rightHud.innerText = d.rangeRightHud;
+      document.getElementById('clock').innerText = d.infiniteTime;
+    } else {
+      leftHud.innerHTML = `BLUE <span id="b-score">${bScore}</span>`;
+      rightHud.innerHTML = `<span id="r-score">${rScore}</span> RED`;
+    }
+  } else if (state === 'END') {
+    let label = d.drawTitle, col = '#fbbf24';
+    if (bScore > rScore) { label = d.winTitle; col = '#38bdf8'; }
+    else if (rScore > bScore) { label = d.loseTitle; col = '#f87171'; }
+    const t = document.getElementById('end-title');
+    t.innerText = label; t.style.color = col;
+    document.getElementById('end-detail').innerText = `BLUE ${bScore} : ${rScore} RED`;
+    document.getElementById('end-stats').innerText = d.statsFmt(pState.killsCount, pState.deathsCount, pState.maxStreak);
+  }
+}
+
 /* ====== 오디오 파일 직접 재생 시스템 ====== */
 let audioCtx = null;
 let bgmAudio = null;
 let activeBufferBgm = null;
 let currentBgmKey = '';
+let currentBgmFileName = '';
 
 const preloadedAudioMap = new Map();
 const decodedBufferMap = new Map();
@@ -537,9 +1011,10 @@ function playHeadshotKillSounds() {
 }
 
 function startBgm(key = lobbyBgmKey) {
+  const d = tDict();
   if (!cfg.voice || !key || key === 'none') {
     stopBgm();
-    setBgmStatus('BGM 꺼짐', '#94a3b8');
+    setBgmStatus(d.bgmOff, '#94a3b8');
     return;
   }
   if (bgmAudio && currentBgmKey === key && !bgmAudio.paused) return;
@@ -550,11 +1025,12 @@ function startBgm(key = lobbyBgmKey) {
   const ctx = ensureAudioContext();
 
   const candidates = SOUND_FILES[key] || [];
-  setBgmStatus(`불러오는 중: ${candidates[0] || key}`, '#fbbf24');
+  currentBgmFileName = candidates[0] || key;
+  setBgmStatus(d.bgmLoading(currentBgmFileName), '#fbbf24');
 
   const tryBgmFile = idx => {
     if (idx >= candidates.length) {
-      setBgmStatus(`파일 없음(404): ${candidates[0] || key}`, '#f87171');
+      setBgmStatus(d.bgmMissing(candidates[0] || key), '#f87171');
       return;
     }
     if (!cfg.voice || currentBgmKey !== key) return;
@@ -568,7 +1044,8 @@ function startBgm(key = lobbyBgmKey) {
       const bufNode = playDecodedBuffer(url, 0.65, true);
       if (bufNode) {
         activeBufferBgm = bufNode;
-        setBgmStatus(`재생 중 ♪ ${fileName}`, '#4ade80');
+        currentBgmFileName = fileName;
+        setBgmStatus(tDict().bgmPlaying(fileName), '#4ade80');
         return true;
       }
       return false;
@@ -590,7 +1067,8 @@ function startBgm(key = lobbyBgmKey) {
         return;
       }
       bgmAudio = a;
-      setBgmStatus(`재생 중 ♪ ${fileName}`, '#4ade80');
+      currentBgmFileName = fileName;
+      setBgmStatus(tDict().bgmPlaying(fileName), '#4ade80');
     }).catch(() => {
       if (!cfg.voice || currentBgmKey !== key) return;
       if (playViaBuffer()) return;
@@ -611,11 +1089,13 @@ function stopBgm() {
     activeBufferBgm = null;
   }
   currentBgmKey = '';
+  currentBgmFileName = '';
 }
 
 function updateBgmDesc() {
   const el = document.getElementById('bgm-desc');
-  if (el) el.innerText = BGM_LABELS[lobbyBgmKey] || '';
+  const d = tDict();
+  if (el) el.innerText = d.bgmLabels[lobbyBgmKey] || '';
 }
 
 document.addEventListener('pointerdown', () => {
@@ -1034,8 +1514,9 @@ function updateBotRagdoll(bot, dt) {
 }
 
 function updatePlatformUi() {
+  const d = tDict();
   const sw = document.getElementById('platform-switch-btn');
-  if (sw) sw.innerText = isMobileMode() ? '📱 모바일 모드' : '🖥️ PC 모드';
+  if (sw) sw.innerText = isMobileMode() ? d.mobileBtn : d.pcBtn;
   const mc = document.getElementById('mobile-controls');
   if (mc) mc.style.display = (state === 'PLAY' && isMobileMode()) ? 'block' : 'none';
 }
@@ -1205,7 +1686,7 @@ function enterLobbyWithPlatform(mode) {
   document.getElementById('lobby-screen').style.display = 'flex';
   state = 'LOBBY';
   applyLobbyMode();
-  updateBgmDesc();
+  applyLanguage(cfg.lang);
   startBgm(lobbyBgmKey);
 }
 
@@ -1226,10 +1707,15 @@ function bindBtns(id, fn) {
     };
   });
 }
+
+bindBtns('lang-group', b => {
+  applyLanguage(b.dataset.lang);
+});
+
 bindBtns('map-group', b => {
   mapName = b.dataset.map;
-  const descEl = document.getElementById('map-desc');
-  if (descEl) descEl.innerText = MAP_DESCS[mapName] || '';
+  const mapDescEl = document.getElementById('map-desc');
+  if (mapDescEl) mapDescEl.innerText = tDict().mapDescs[mapName] || '';
   if (state === 'LOBBY') applyLobbyMode();
 });
 bindBtns('bgm-group', b => {
@@ -1291,7 +1777,7 @@ function goToLobbyMenu() {
   state = 'LOBBY';
   if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
   applyLobbyMode();
-  updateBgmDesc();
+  applyLanguage(cfg.lang);
   startBgm(lobbyBgmKey);
 }
 
@@ -1305,6 +1791,7 @@ document.getElementById('close-set-btn').onclick = () => {
   settingsModal.style.display = 'none'; applyGfx();
   if (state === 'PLAY') setupSnowFlakes(isSnowFight());
 };
+document.getElementById('lang-sel').onchange = e => applyLanguage(e.target.value);
 document.getElementById('gfx-sel').onchange = e => cfg.gfx = e.target.value;
 document.getElementById('voice-btn').onclick = function() {
   cfg.voice = !cfg.voice;
@@ -1320,18 +1807,23 @@ document.getElementById('sens-range').oninput = function() {
 };
 
 const WEPS = {
-  ar: { name: '돌격소총', dmg: 26, rate: 115, mag: 30, pool: 120, auto: true, range: 110, col: 0x334155 },
-  sr: { name: '저격총', dmg: 100, rate: 1050, mag: 5, pool: 25, auto: false, range: 180, col: 0x166534 },
-  sg: { name: '산탄총', dmg: 18, pellets: 7, rate: 720, mag: 8, pool: 32, auto: false, range: 30, col: 0x475569 },
-  hg: { name: '권총 (M9)', dmg: 38, rate: 250, mag: 7, pool: 42, auto: false, range: 70, col: 0x94a3b8 },
-  knife: { name: '칼', dmg: 55, rate: 320, melee: true, range: 3.6, col: 0xcbd5e1 },
-  shovel: { name: '삽', dmg: 75, rate: 520, melee: true, range: 4.2, col: 0x64748b },
-  axe: { name: '도끼', dmg: 85, rate: 540, melee: true, range: 4.0, col: 0x991b1b },
-  bat: { name: '야구배트', dmg: 65, rate: 540, melee: true, range: 4.3, col: 0xb45309 }
+  ar: { dmg: 26, rate: 115, mag: 30, pool: 120, auto: true, range: 110, col: 0x334155 },
+  sr: { dmg: 100, rate: 1050, mag: 5, pool: 25, auto: false, range: 180, col: 0x166534 },
+  sg: { dmg: 18, pellets: 7, rate: 720, mag: 8, pool: 32, auto: false, range: 30, col: 0x475569 },
+  hg: { dmg: 38, rate: 250, mag: 7, pool: 42, auto: false, range: 70, col: 0x94a3b8 },
+  knife: { dmg: 55, rate: 320, melee: true, range: 3.6, col: 0xcbd5e1 },
+  shovel: { dmg: 75, rate: 520, melee: true, range: 4.2, col: 0x64748b },
+  axe: { dmg: 85, rate: 540, melee: true, range: 4.0, col: 0x991b1b },
+  bat: { dmg: 65, rate: 540, melee: true, range: 4.3, col: 0xb45309 }
 };
 
-const SNOWBALL_WEP = { name: '눈덩이 (SNOWBALL)', dmg: 35, rate: 380, mag: 99, pool: 999, auto: true, snow: true, col: 0xffffff };
+const SNOWBALL_WEP = { dmg: 35, rate: 380, mag: 99, pool: 999, auto: true, snow: true, col: 0xffffff };
 const RANGE_WEAPON_LIST = ['ar', 'sr', 'sg', 'hg', 'knife', 'shovel', 'axe', 'bat', 'snowball'];
+
+function getWepDisplayName(key) {
+  const d = tDict();
+  return d.hudShort[key] || d.weps[key] || key;
+}
 
 let playerFlashTimer = 0;
 
@@ -1415,18 +1907,20 @@ function switchSlot(n) {
 }
 
 function refreshHud() {
+  const d = tDict();
   document.getElementById('hp-num').innerText = Math.max(0, Math.ceil(pState.hp));
   const w = currentWepSpec(), k = activeKey();
-  document.getElementById('w-label').innerText = w.name;
+  const displayKey = (isSnowFight() && pState.slot === 1) ? 'snowball' : k;
+  document.getElementById('w-label').innerText = getWepDisplayName(displayKey);
   if (isTrainingRange()) {
-    document.getElementById('ammo-label').innerText = w.melee ? '∞ (근접)' : (w.snow ? '∞ 눈덩이' : `${pState.ammo[k]} / ∞`);
-    document.getElementById('g-label').innerText = '수류탄: ∞';
+    document.getElementById('ammo-label').innerText = w.melee ? d.infiniteMelee : (w.snow ? d.infiniteSnow : `${pState.ammo[k]} / ∞`);
+    document.getElementById('g-label').innerText = d.grenadeInf;
     return;
   }
-  if (w.snow) document.getElementById('ammo-label').innerText = '∞ 눈덩이';
+  if (w.snow) document.getElementById('ammo-label').innerText = d.infiniteSnow;
   else if (w.melee) document.getElementById('ammo-label').innerText = '∞';
   else document.getElementById('ammo-label').innerText = `${pState.ammo[k]} / ${pState.pool[k]}`;
-  document.getElementById('g-label').innerText = `수류탄: ${pState.grenades}`;
+  document.getElementById('g-label').innerText = d.grenadeLabel(pState.grenades);
 }
 
 function pickBotRespawnPoint(avoidId = -1) {
@@ -1446,11 +1940,11 @@ function spawnBots() {
   bots.forEach(b => scene.remove(b.mesh)); bots = [];
   if (isTrainingRange()) {
     [
-      { pos: [-4, 0, 8], label: '근접 더미 #1' },
-      { pos: [4, 0, 8], label: '근접 더미 #2' },
-      { pos: [-6, 0, -4], label: '중거리 더미 #3' },
-      { pos: [6, 0, -4], label: '중거리 더미 #4' },
-      { pos: [0, 0, -18], label: '원거리 더미 #5' }
+      { pos: [-4, 0, 8], idx: 1 },
+      { pos: [4, 0, 8], idx: 2 },
+      { pos: [-6, 0, -4], idx: 3 },
+      { pos: [6, 0, -4], idx: 4 },
+      { pos: [0, 0, -18], idx: 5 }
     ].forEach((sp, idx) => {
       const hum = createArticulatedCharacter({ shirtCol: 0xf59e0b, pantsCol: 0x1e293b, skinCol: 0xe2e8f0, gearCol: 0x0f172a });
       hum.root.position.set(sp.pos[0], 0, sp.pos[2]);
@@ -1459,7 +1953,7 @@ function spawnBots() {
       hum.leftArm.rotation.set(0, 0, 0.12); hum.leftForearm.rotation.x = -0.15;
       hum.rightArm.rotation.set(0, 0, -0.12); hum.rightForearm.rotation.x = -0.15;
       scene.add(hum.root);
-      bots.push({ id: idx + 1, isDummy: true, dummyName: sp.label, spawnPos: new THREE.Vector3(sp.pos[0], 0, sp.pos[2]), mesh: hum.root, parts: hum, hp: 100, hitAnimT: 0 });
+      bots.push({ id: idx + 1, isDummy: true, dummyIndex: sp.idx, spawnPos: new THREE.Vector3(sp.pos[0], 0, sp.pos[2]), mesh: hum.root, parts: hum, hp: 100, hitAnimT: 0 });
     });
     return;
   }
@@ -1500,11 +1994,12 @@ function showCall(txt) {
 }
 
 function onPlayerKill(victimName, byGrenade, isHeadshot = false) {
+  const d = tDict();
   pState.streak++; pState.killsCount++;
   if (pState.streak > pState.maxStreak) pState.maxStreak = pState.streak;
   bScore++; document.getElementById('b-score').innerText = bScore;
-  const tag = byGrenade ? ' [수류탄]' : (isHeadshot ? ' [HS]' : '');
-  pushFeed(`나 -> ${victimName}${tag}`);
+  const tag = byGrenade ? ` ${d.grenadeTag}` : (isHeadshot ? ` ${d.hsTag}` : '');
+  pushFeed(`${d.me} -> ${victimName}${tag}`);
   if (byGrenade) {
     playSoundFile('grenade_kill', 1.0);
     showCall('GRENADE KILL!');
@@ -1529,6 +2024,7 @@ function spawnSnowball(origin, dirVec, speed, fromPlayer) {
 }
 
 function triggerBotRagdollDeath(bot, isHeadshot = false, impulseDir = null) {
+  const d = tDict();
   bot.hp = 0; bot.isDead = true;
   bot.ragdollTimer = RESPAWN_SECONDS; bot.ragdollDuration = RESPAWN_SECONDS;
   bot.ragdollSide = Math.random() < 0.5 ? -1 : 1;
@@ -1536,11 +2032,12 @@ function triggerBotRagdollDeath(bot, isHeadshot = false, impulseDir = null) {
   const pushVec = impulseDir ? impulseDir.clone().normalize() : new THREE.Vector3(0, 0, -1);
   bot.ragdollVel.set(pushVec.x * 2.2, 2.6, pushVec.z * 2.2);
   if (!isHeadshot) playSoundFile('die', 1.0);
-  onPlayerKill(`AI #${bot.id}`, false, isHeadshot);
+  onPlayerKill(`${d.botPrefix} #${bot.id}`, false, isHeadshot);
 }
 
 function damageBot(bot, dmg, opts = {}) {
   if (bot.isDead) return;
+  const d = tDict();
   const isHeadshot = Boolean(opts.isHeadshot);
   if (opts.showHit !== false) { showHitMarker(isHeadshot); if (isHeadshot) playHeadshotHitSfx(); }
   if (bot.isDummy) bot.hitAnimT = isHeadshot ? 0.35 : 0.25;
@@ -1549,7 +2046,7 @@ function damageBot(bot, dmg, opts = {}) {
     if (bot.isDummy) {
       if (!isHeadshot) playSoundFile('die', 1.0);
       bot.hp = 100; bot.mesh.position.copy(bot.spawnPos);
-      onPlayerKill(bot.dummyName || `더미 #${bot.id}`, false, isHeadshot);
+      onPlayerKill(`${d.dummyPrefix} #${bot.dummyIndex || bot.id}`, false, isHeadshot);
     } else {
       const pushDir = opts.hitDir || new THREE.Vector3().subVectors(bot.mesh.position, pState.pos).setY(0);
       triggerBotRagdollDeath(bot, isHeadshot, pushDir);
@@ -1566,6 +2063,7 @@ function respawnPlayerAfterDown() {
 
 function damagePlayer(dmg, srcPos) {
   if (isTrainingRange() || pState.downTimer > 0) return;
+  const d = tDict();
   pState.hp -= dmg; refreshHud(); showHitDir(srcPos);
   playSoundFile('hit', 1.0);
   if (pState.hp <= 0) {
@@ -1575,9 +2073,9 @@ function damagePlayer(dmg, srcPos) {
     pState.downTimer = RESPAWN_SECONDS; pState.downDuration = RESPAWN_SECONDS;
     firing = false; pState.ads = false; viewHolder.visible = false;
     document.getElementById('death-respawn-box').style.display = 'flex';
-    document.getElementById('death-countdown-num').innerText = `${RESPAWN_SECONDS.toFixed(1)}초`;
+    document.getElementById('death-countdown-num').innerText = `${RESPAWN_SECONDS.toFixed(1)}${d.secUnit}`;
     rScore++; document.getElementById('r-score').innerText = rScore;
-    pushFeed(`AI -> 나`);
+    pushFeed(`${d.botPrefix} -> ${d.me}`);
     if (rScore >= 30) finishGame();
   }
 }
@@ -1711,6 +2209,7 @@ function updateRadar(dt) {
 }
 
 function finishGame() {
+  const d = tDict();
   state = 'END'; pauseModal.style.display = 'none'; settingsModal.style.display = 'none';
   muzzleLight.intensity = 0; document.getElementById('death-respawn-box').style.display = 'none';
   stopBgm();
@@ -1718,12 +2217,12 @@ function finishGame() {
   document.getElementById('hud').style.display = 'none';
   document.getElementById('end-screen').style.display = 'flex';
   updatePlatformUi();
-  let label = '비겼습니다', col = '#fbbf24';
-  if (bScore > rScore) { label = '이겼습니다'; col = '#38bdf8'; }
-  else if (rScore > bScore) { label = '졌습니다'; col = '#f87171'; }
+  let label = d.drawTitle, col = '#fbbf24';
+  if (bScore > rScore) { label = d.winTitle; col = '#38bdf8'; }
+  else if (rScore > bScore) { label = d.loseTitle; col = '#f87171'; }
   const t = document.getElementById('end-title'); t.innerText = label; t.style.color = col;
   document.getElementById('end-detail').innerText = `BLUE ${bScore} : ${rScore} RED`;
-  document.getElementById('end-stats').innerText = `처치 ${pState.killsCount} | 사망 ${pState.deathsCount} | 최대 연속 킬 ${pState.maxStreak}`;
+  document.getElementById('end-stats').innerText = d.statsFmt(pState.killsCount, pState.deathsCount, pState.maxStreak);
 }
 
 document.addEventListener('pointerlockchange', () => {
@@ -1954,8 +2453,9 @@ function loop() {
   if (state === 'LOBBY') {
     updateLobbyCharacterMotion(now / 1000);
   } else if (state === 'PLAY') {
+    const d = tDict();
     if (isTrainingRange()) {
-      document.getElementById('clock').innerText = '무제한';
+      document.getElementById('clock').innerText = d.infiniteTime;
     } else {
       leftSec = Math.max(0, leftSec - dt);
       document.getElementById('clock').innerText = `${String(Math.floor(leftSec / 60)).padStart(2, '0')}:${String(Math.floor(leftSec % 60)).padStart(2, '0')}`;
@@ -1965,7 +2465,7 @@ function loop() {
     if (pState.downTimer > 0) {
       pState.downTimer -= dt;
       const remainSec = Math.max(0, pState.downTimer);
-      document.getElementById('death-countdown-num').innerText = `${remainSec.toFixed(1)}초`;
+      document.getElementById('death-countdown-num').innerText = `${remainSec.toFixed(1)}${d.secUnit}`;
       const elapsedDown = Math.max(0, pState.downDuration - remainSec);
       const fallP = Math.min(1, elapsedDown / 0.55);
       const easeDown = fallP * fallP * (3 - 2 * fallP);
@@ -2115,12 +2615,12 @@ function loop() {
         bots.forEach(b => {
           if (b.isDead || b.mesh.position.distanceTo(exp) >= 8) return;
           playSoundFile('die', 1.0);
-          if (b.isDummy) { b.hp = 100; b.mesh.position.copy(b.spawnPos); onPlayerKill(b.dummyName || `더미 #${b.id}`, true, false); }
+          if (b.isDummy) { b.hp = 100; b.mesh.position.copy(b.spawnPos); onPlayerKill(`${d.dummyPrefix} #${b.dummyIndex || b.id}`, true, false); }
           else {
             b.hp = 0; b.isDead = true; b.ragdollTimer = RESPAWN_SECONDS; b.ragdollDuration = RESPAWN_SECONDS;
             b.ragdollSide = Math.random() < 0.5 ? -1 : 1;
             b.ragdollVel.set((b.mesh.position.x - exp.x) * 0.6, 3.2, (b.mesh.position.z - exp.z) * 0.6);
-            onPlayerKill(`AI #${b.id}`, true, false);
+            onPlayerKill(`${d.botPrefix} #${b.id}`, true, false);
           }
         });
       }
@@ -2247,6 +2747,7 @@ function loop() {
 loop();
 
 document.getElementById('start-match-btn').onclick = () => {
+  const d = tDict();
   requestAppFullscreen();
   stopBgm();
   pauseModal.style.display = 'none'; settingsModal.style.display = 'none';
@@ -2276,8 +2777,8 @@ document.getElementById('start-match-btn').onclick = () => {
   if (isTrainingRange()) {
     rangeBar.style.display = isMobileMode() ? 'none' : 'flex';
     leftHud.innerHTML = 'DUMMY HIT <span id="b-score">0</span>';
-    rightHud.innerHTML = '훈련장 모드';
-    document.getElementById('clock').innerText = '무제한';
+    rightHud.innerText = d.rangeRightHud;
+    document.getElementById('clock').innerText = d.infiniteTime;
   } else {
     rangeBar.style.display = 'none';
     leftHud.innerHTML = 'BLUE <span id="b-score">0</span>';
@@ -2293,6 +2794,8 @@ document.getElementById('start-match-btn').onclick = () => {
 };
 
 document.getElementById('lobby-return-btn').onclick = goToLobbyMenu;
+
+applyLanguage(cfg.lang);
 </script>
 </body>
 </html>

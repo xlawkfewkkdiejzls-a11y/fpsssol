@@ -227,8 +227,8 @@
 
         <div id="lbl-bgm" class="sec-title">로비 배경음 (BGM)</div>
         <div id="bgm-group" class="btn-row">
-          <button class="btn active" data-bgm="lobby_bgm_old"></button>
-          <button class="btn" data-bgm="lobby_bgm_new"></button>
+          <button class="btn active" data-bgm="lobby_bgm_1"></button>
+          <button class="btn" data-bgm="lobby_bgm_2"></button>
           <button class="btn" data-bgm="none"></button>
         </div>
         <div id="bgm-desc" class="info-box"></div>
@@ -418,10 +418,10 @@ const I18N = {
       house: '실내 가구와 복도를 활용하는 저택 내부 전장입니다.',
       range: '모든 무기와 눈덩이를 탄약 무제한으로 연습하는 사격 훈련장입니다.'
     },
-    bgms: { lobby_bgm_old: '구버전 로비', lobby_bgm_new: '신버전 로비', none: '끄기' },
+    bgms: { lobby_bgm_1: 'BGM 1번', lobby_bgm_2: 'BGM 2번', none: '끄기' },
     bgmLabels: {
-      lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
-      lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
+      lobby_bgm_1: '1_bgm_classic.wav (1번 BGM 파일)',
+      lobby_bgm_2: '2_bgm_action.wav (2번 BGM 파일)',
       none: '배경음 꺼짐'
     },
     bgmWaiting: 'BGM 대기 중',
@@ -513,10 +513,10 @@ const I18N = {
       house: 'Indoor house layout with furniture, rugs, and corridors.',
       range: 'Practice every weapon and snowball with unlimited ammo.'
     },
-    bgms: { lobby_bgm_old: 'Classic Lobby', lobby_bgm_new: 'New Lobby', none: 'Off' },
+    bgms: { lobby_bgm_1: 'BGM #1', lobby_bgm_2: 'BGM #2', none: 'Off' },
     bgmLabels: {
-      lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
-      lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
+      lobby_bgm_1: '1_bgm_classic.wav (Track 1)',
+      lobby_bgm_2: '2_bgm_action.wav (Track 2)',
       none: 'BGM Off'
     },
     bgmWaiting: 'BGM Standby',
@@ -608,10 +608,10 @@ const I18N = {
       house: '利用室内家具与走廊作战的豪宅地图。',
       range: '无限弹药练习所有武器与雪球的射击训练场。'
     },
-    bgms: { lobby_bgm_old: '经典大厅', lobby_bgm_new: '新版大厅', none: '关闭' },
+    bgms: { lobby_bgm_1: 'BGM 1', lobby_bgm_2: 'BGM 2', none: '关闭' },
     bgmLabels: {
-      lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
-      lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
+      lobby_bgm_1: '1_bgm_classic.wav (第1首 BGM)',
+      lobby_bgm_2: '2_bgm_action.wav (第2首 BGM)',
       none: '背景音乐已关闭'
     },
     bgmWaiting: 'BGM 待机中',
@@ -703,10 +703,10 @@ const I18N = {
       house: '家具や廊下を活用する邸宅内部のフィールドです。',
       range: '全武器と雪玉を弾薬無制限で練習できる射撃訓練場です。'
     },
-    bgms: { lobby_bgm_old: '旧ロビー BGM', lobby_bgm_new: '新ロビー BGM', none: 'オフ' },
+    bgms: { lobby_bgm_1: 'BGM 1', lobby_bgm_2: 'BGM 2', none: 'オフ' },
     bgmLabels: {
-      lobby_bgm_old: '스페셜솔져 구버전 BGM.m4a',
-      lobby_bgm_new: 'BGM_Lobby-sharedassets2.assets.split0-359.wav',
+      lobby_bgm_1: '1_bgm_classic.wav (1曲目 BGM)',
+      lobby_bgm_2: '2_bgm_action.wav (2曲目 BGM)',
       none: 'BGM オフ'
     },
     bgmWaiting: 'BGM 待機中',
@@ -770,36 +770,51 @@ const I18N = {
   }
 };
 
+/* ====== 첨부된 8개 사운드 파일 매핑 ======
+   1번 파일: 1_bgm_classic.wav      (BGM 1)
+   2번 파일: 2_bgm_action.wav       (BGM 2 / 겨울 BGM)
+   3번 파일: 3_gun_fire.wav         (모든 총소리)
+   4번 파일: 4_headshot_hit.wav     (헤드샷 맞혔을 때)
+   5번 파일: 5_headshot_kill.wav    (헤드샷으로 죽였을 때)
+   6번 파일: 6_kill.wav             (킬 할 때마다)
+   7번 파일: 7_melee_swing.wav      (근접무기 공격/휘두를 때)
+   8번 파일: 8_melee_hit.wav        (근접무기로 맞혔을 때)
+*/
 const SOUND_FILES = {
-  lobby_bgm_old: ['스페셜솔져 구버전 BGM.m4a'],
-  lobby_bgm_new: ['BGM_Lobby-sharedassets2.assets.split0-359.wav'],
-  winter_bgm: ['BGM_MODE_SNOW_FIGHT-sharedassets2.assets.split0-746.wav'],
-  ar_fire: ['FIRE_M4A1-sharedassets2.assets.split0-531.wav'],
-  sr_fire: ['FIRE_MSR-sharedassets2.assets.split0-794.wav'],
-  hg_fire: ['FIRE_M9-sharedassets2.assets.split0-733.wav'],
-  axe_fire: ['FIRE_HATCHET-sharedassets2.assets.split0-797.wav'],
-  bat_fire: ['FIRE_LOLLIPOP-sharedassets2.assets.split0-713.wav'],
-  melee_hit: ['HitKnife-sharedassets2.assets.split0-759.wav'],
-  headshot_hit: ['EFFECT_HEADSHOT_HIT_0-sharedassets2.assets.split0-432.wav'],
-  headshot_kill: ['MALE_KILL_HEADSHOT_0-sharedassets2.assets.split0-497.wav'],
-  kill1: ['MALE_KILL_FIREST_0-sharedassets2.assets.split0-503.wav', 'kill_haha.mp3'],
-  kill2: ['kill_double.mp3'],
-  kill3: ['kill_multi.mp3'],
-  kill4: ['kill_great.mp3'],
-  kill5: ['kill_special.mp3'],
-  kill6: ['kill_godsend.mp3'],
-  kill7: ['kill_unbelievable.mp3'],
-  kill8: ['kill_unbelievable.mp3'],
-  grenade_kill: ['kill_grenade.mp3'],
-  grenade_throw: ['MALE_RADIO_GRENADE_1-sharedassets2.assets.split0-417.wav'],
-  grenade_boom: ['EXPLORE_GRENADE-sharedassets2.assets.split0-365.wav'],
-  throw_sfx: ['Grenade_Throw-sharedassets2.assets.split0-448.wav'],
-  hit: ['MALE_HIT_1-sharedassets2.assets.split0-386.wav'],
-  die: ['MALE_DIE_1-sharedassets2.assets.split0-817.wav']
+  lobby_bgm_1: ['1_bgm_classic.wav'],
+  lobby_bgm_2: ['2_bgm_action.wav'],
+  winter_bgm: ['2_bgm_action.wav'],
+
+  ar_fire: ['3_gun_fire.wav'],
+  sr_fire: ['3_gun_fire.wav'],
+  sg_fire: ['3_gun_fire.wav'],
+  hg_fire: ['3_gun_fire.wav'],
+
+  headshot_hit: ['4_headshot_hit.wav'],
+  headshot_kill: ['5_headshot_kill.wav'],
+
+  kill1: ['6_kill.wav'],
+  kill2: ['6_kill.wav'],
+  kill3: ['6_kill.wav'],
+  kill4: ['6_kill.wav'],
+  kill5: ['6_kill.wav'],
+  kill6: ['6_kill.wav'],
+  kill7: ['6_kill.wav'],
+  kill8: ['6_kill.wav'],
+
+  melee_swing: ['7_melee_swing.wav'],
+  melee_hit: ['8_melee_hit.wav'],
+
+  grenade_kill: ['6_kill.wav'],
+  grenade_throw: ['7_melee_swing.wav'],
+  grenade_boom: ['3_gun_fire.wav'],
+  throw_sfx: ['7_melee_swing.wav'],
+  hit: ['8_melee_hit.wav'],
+  die: ['6_kill.wav']
 };
 
 let cfg = { voice: true, gfx: 'med', sens: 1.0, lang: 'ko' };
-let lobbyBgmKey = 'lobby_bgm_old';
+let lobbyBgmKey = 'lobby_bgm_1';
 let mapName = 'winter';
 let loadout = { p: 'ar', s: 'hg', m: 'knife' };
 let platformMode = 'pc';
@@ -1050,12 +1065,29 @@ function playSoundFile(key, volume = 1.0) {
   tryNext(0);
 }
 
+function playGunFireSfx() {
+  playSoundFile('ar_fire', 0.95);
+}
+
 function playHeadshotHitSfx() {
   playSoundFile('headshot_hit', 1.0);
 }
 
-function playHeadshotKillSounds() {
+function playHeadshotKillSfx() {
   playSoundFile('headshot_kill', 1.0);
+}
+
+function playKillSfx(streak = 1) {
+  const idx = Math.min(Math.max(1, streak), 8);
+  playSoundFile(`kill${idx}`, 1.0);
+}
+
+function playMeleeSwingSfx() {
+  playSoundFile('melee_swing', 0.95);
+}
+
+function playMeleeHitSfx() {
+  playSoundFile('melee_hit', 1.0);
 }
 
 function startBgm(key = lobbyBgmKey) {
@@ -2049,15 +2081,14 @@ function onPlayerKill(victimName, byGrenade, isHeadshot = false) {
   const tag = byGrenade ? ` ${d.grenadeTag}` : (isHeadshot ? ` ${d.hsTag}` : '');
   pushFeed(`${d.me} -> ${victimName}${tag}`);
   if (byGrenade) {
-    playSoundFile('grenade_kill', 1.0);
+    playKillSfx(pState.streak);
     showCall('GRENADE KILL!');
   } else if (isHeadshot) {
-    playHeadshotKillSounds();
+    playHeadshotKillSfx();
     showCall(pState.streak > 1 ? `HEADSHOT // ${pState.streak} KILL!` : 'HEAD SHOT!');
   } else {
-    const idx = Math.min(pState.streak, 8);
-    playSoundFile(`kill${idx}`, 1.0);
-    showCall(idx === 1 ? 'FIRST KILL!' : `${idx} KILL!`);
+    playKillSfx(pState.streak);
+    showCall(pState.streak === 1 ? 'FIRST KILL!' : `${Math.min(pState.streak, 8)} KILL!`);
   }
   if (!isTrainingRange() && bScore >= 30) finishGame();
 }
@@ -2079,7 +2110,6 @@ function triggerBotRagdollDeath(bot, isHeadshot = false, impulseDir = null) {
   bot.muzzleFlash.visible = false; bot.flashTimer = 0; bot.throwAnimT = 0; bot.throwSpawned = false;
   const pushVec = impulseDir ? impulseDir.clone().normalize() : new THREE.Vector3(0, 0, -1);
   bot.ragdollVel.set(pushVec.x * 2.2, 2.6, pushVec.z * 2.2);
-  if (!isHeadshot) playSoundFile('die', 1.0);
   onPlayerKill(`${d.botPrefix} #${bot.id}`, false, isHeadshot);
 }
 
@@ -2087,12 +2117,18 @@ function damageBot(bot, dmg, opts = {}) {
   if (bot.isDead) return;
   const d = tDict();
   const isHeadshot = Boolean(opts.isHeadshot);
-  if (opts.showHit !== false) { showHitMarker(isHeadshot); if (isHeadshot) playHeadshotHitSfx(); }
+  const isMelee = Boolean(opts.isMelee);
+  const willKill = bot.hp - dmg <= 0;
+
+  if (opts.showHit !== false) {
+    showHitMarker(isHeadshot);
+    if (isHeadshot && !willKill) playHeadshotHitSfx();
+    else if (isMelee) playMeleeHitSfx();
+  }
   if (bot.isDummy) bot.hitAnimT = isHeadshot ? 0.35 : 0.25;
   bot.hp -= dmg;
   if (bot.hp <= 0) {
     if (bot.isDummy) {
-      if (!isHeadshot) playSoundFile('die', 1.0);
       bot.hp = 100; bot.mesh.position.copy(bot.spawnPos);
       onPlayerKill(`${d.dummyPrefix} #${bot.dummyIndex || bot.id}`, false, isHeadshot);
     } else {
@@ -2113,10 +2149,8 @@ function damagePlayer(dmg, srcPos) {
   if (isTrainingRange() || pState.downTimer > 0) return;
   const d = tDict();
   pState.hp -= dmg; refreshHud(); showHitDir(srcPos);
-  playSoundFile('hit', 1.0);
   if (pState.hp <= 0) {
     pState.hp = 0; refreshHud();
-    playSoundFile('die', 1.0);
     pState.streak = 0; pState.deathsCount++;
     pState.downTimer = RESPAWN_SECONDS; pState.downDuration = RESPAWN_SECONDS;
     firing = false; pState.ads = false; viewHolder.visible = false;
@@ -2152,16 +2186,12 @@ function fireCurrent() {
     const kickPitch = k === 'sr' ? 0.055 : (k === 'sg' ? 0.042 : (k === 'hg' ? 0.024 : 0.015));
     pState.recoilPitch = Math.min(0.14, pState.recoilPitch + kickPitch);
     pState.recoilRoll = (Math.random() - 0.5) * (k === 'sr' ? 0.05 : 0.025);
-    if (k === 'sr') playSoundFile('sr_fire', 1.0);
-    else if (k === 'hg') playSoundFile('hg_fire', 0.95);
-    else playSoundFile('ar_fire', 0.9);
+    playGunFireSfx();
   } else {
     pState.swingKey = k;
     pState.swingDur = k === 'bat' ? 0.42 : (k === 'knife' ? 0.22 : 0.34);
     pState.swingT = pState.swingDur;
-    playSoundFile('melee_hit', 0.95);
-    if (k === 'axe') playSoundFile('axe_fire', 0.95);
-    else if (k === 'bat') playSoundFile('bat_fire', 0.95);
+    playMeleeSwingSfx();
   }
   pState.lastFire = now;
 
@@ -2188,7 +2218,7 @@ function fireCurrent() {
     if (hit) {
       const isHeadshot = Boolean(hitObj && hitObj.userData && hitObj.userData.isHead);
       const finalDmg = isHeadshot ? Math.round(w.dmg * 1.5) : w.dmg;
-      damageBot(hit, finalDmg, { isMelee: false, isHeadshot, showHit: !hitAnyBot, hitDir: d });
+      damageBot(hit, finalDmg, { isMelee: Boolean(w.melee), isHeadshot, showHit: !hitAnyBot, hitDir: d });
       hitAnyBot = true;
     }
   }
@@ -2662,7 +2692,6 @@ function loop() {
         scene.remove(g.mesh); nades.splice(i, 1);
         bots.forEach(b => {
           if (b.isDead || b.mesh.position.distanceTo(exp) >= 8) return;
-          playSoundFile('die', 1.0);
           if (b.isDummy) { b.hp = 100; b.mesh.position.copy(b.spawnPos); onPlayerKill(`${d.dummyPrefix} #${b.dummyIndex || b.id}`, true, false); }
           else {
             b.hp = 0; b.isDead = true; b.ragdollTimer = RESPAWN_SECONDS; b.ragdollDuration = RESPAWN_SECONDS;

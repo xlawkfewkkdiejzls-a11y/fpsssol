@@ -14,7 +14,7 @@
       background: radial-gradient(circle at 50% 35%, rgba(30, 41, 59, 0.88), rgba(9, 13, 22, 0.96)); z-index: 20; padding: 20px;
     }
     .title { font-size: clamp(28px, 5vw, 46px); font-weight: 900; letter-spacing: 3px; color: #38bdf8; text-shadow: 0 0 24px rgba(56, 189, 248, 0.55); margin-bottom: 8px; text-align: center; }
-    .subtitle { font-size: 14px; color: #94a3b8; margin-bottom: 26px; text-align: center; }
+    .subtitle { font-size: 14px; color: #94a3b8; margin-bottom: 24px; text-align: center; }
 
     .platform-grid { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
     .platform-card {
@@ -26,6 +26,15 @@
     .platform-name { font-size: 18px; font-weight: 800; color: #f8fafc; margin-bottom: 6px; }
     .platform-desc { font-size: 12px; color: #94a3b8; line-height: 1.45; }
 
+    /* 원작자 저작권 안내 배너 */
+    .copyright-footer {
+      margin-top: 26px; padding: 10px 16px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid #334155;
+      font-size: 12px; color: #cbd5e1; text-align: center; line-height: 1.5; max-width: 520px;
+    }
+    .copyright-footer strong { color: #38bdf8; }
+    .copyright-sub { display: block; font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
     /* 로비 화면 */
     #lobby-screen {
       display: none; justify-content: space-between; align-items: stretch;
@@ -34,6 +43,7 @@
     }
     .lobby-top { display: flex; justify-content: space-between; align-items: center; width: 100%; pointer-events: auto; gap: 8px; flex-wrap: wrap; }
     .lobby-badge { background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #38bdf8; }
+    .lobby-credit-badge { background: rgba(15, 23, 42, 0.85); border: 1px solid #475569; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #cbd5e1; }
     .lobby-body { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; flex: 1; padding: 14px 0; gap: 16px; }
     .lobby-panel {
       width: 356px; max-width: 100%; background: rgba(15, 23, 42, 0.88); border: 1px solid #334155;
@@ -143,10 +153,14 @@
     /* 모달 */
     .modal-box {
       background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 22px;
-      width: 350px; max-width: 92vw; display: flex; flex-direction: column; gap: 12px;
+      width: 360px; max-width: 92vw; display: flex; flex-direction: column; gap: 12px;
     }
     .modal-title { font-size: 20px; font-weight: 900; color: #38bdf8; text-align: center; }
     .set-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #cbd5e1; gap: 8px; }
+    .modal-credit {
+      margin-top: 4px; padding-top: 10px; border-top: 1px solid #1e293b;
+      font-size: 11px; color: #94a3b8; text-align: center; line-height: 1.45;
+    }
   </style>
   <link rel="icon" href="data:," />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -169,6 +183,11 @@
         <div id="mobile-card-desc" class="platform-desc">전체화면 · 가상 조이스틱 · 화면 드래그<br>터치 사격 및 전용 액션 버튼</div>
       </div>
     </div>
+
+    <div class="copyright-footer">
+      <strong id="load-credit-main">원작: 스페셜솔져 (Special Soldier) · 원작자: (주)넥슨 레드 (NEXON RED Corp.)</strong>
+      <span id="load-credit-sub" class="copyright-sub">본 게임은 원작 「스페셜솔져」를 기리는 비영리 팬 헌정(Tribute) 작품이며, 모든 원작 IP 및 리소스의 권리는 (주)넥슨 레드에 있습니다.</span>
+    </div>
   </div>
 
   <!-- 2. 로비 화면 -->
@@ -177,6 +196,7 @@
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <div id="lobby-motion-badge" class="lobby-badge">SOLDIER // COMBAT STANCE</div>
         <div id="bgm-status-badge" class="lobby-badge" style="color:#fbbf24;">BGM 대기 중</div>
+        <div id="lobby-credit-badge" class="lobby-credit-badge">© (주)넥슨 레드 (NEXON RED Corp.) · 원작: 스페셜솔져</div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button id="platform-switch-btn" class="btn">🖥️ PC 모드</button>
@@ -349,6 +369,9 @@
         <input id="sens-range" type="range" min="0.3" max="2.5" step="0.1" value="1.0" />
       </div>
       <button id="close-set-btn" class="btn active" style="padding:10px; margin-top:6px;">확인</button>
+      <div id="set-credit-txt" class="modal-credit">
+        원작: 스페셜솔져 · 원작자: (주)넥슨 레드 (NEXON RED Corp.)<br>비영리 팬 헌정(Tribute) 프로젝트
+      </div>
     </div>
   </div>
 
@@ -358,6 +381,9 @@
     <div id="end-detail" style="font-size:22px; font-weight:900; margin-bottom:8px;">BLUE 30 : 12 RED</div>
     <div id="end-stats" class="subtitle">처치 0 | 사망 0 | 최대 연속 킬 0</div>
     <button id="lobby-return-btn" class="start-btn">로비로 돌아가기</button>
+    <div id="end-credit-txt" class="copyright-footer" style="margin-top:20px;">
+      원작: 스페셜솔져 (Special Soldier) · 원작자: (주)넥슨 레드 (NEXON RED Corp.)
+    </div>
   </div>
 
 <script>
@@ -369,6 +395,10 @@ const I18N = {
     pcDesc: '전체화면 · 마우스 조준 · WASD 이동<br>1~3 무기 · R 재장전 · G 수류탄',
     mobileName: '모바일 모드',
     mobileDesc: '전체화면 · 가상 조이스틱 · 화면 드래그<br>터치 사격 및 전용 액션 버튼',
+    creditMain: '원작: 스페셜솔져 (Special Soldier) · 원작자: (주)넥슨 레드 (NEXON RED Corp.)',
+    creditSub: '본 게임은 원작 「스페셜솔져」를 기리는 비영리 팬 헌정(Tribute) 작품이며, 모든 원작 IP 및 리소스의 권리는 (주)넥슨 레드에 있습니다.',
+    lobbyCreditBadge: '© (주)넥슨 레드 (NEXON RED Corp.) · 원작: 스페셜솔져',
+    setCreditHtml: '원작: 스페셜솔져 · 원작자: (주)넥슨 레드 (NEXON RED Corp.)<br>비영리 팬 헌정(Tribute) 프로젝트',
     pcBtn: '🖥️ PC 모드',
     mobileBtn: '📱 모바일 모드',
     setBtn: '⚙️ 설정',
@@ -460,6 +490,10 @@ const I18N = {
     pcDesc: 'Fullscreen · Mouse Aim · WASD Move<br>1~3 Weapons · R Reload · G Grenade',
     mobileName: 'Mobile Mode',
     mobileDesc: 'Fullscreen · Virtual Stick · Touch Drag<br>Touch Fire & Action Buttons',
+    creditMain: 'Original Game: Special Soldier · Original Creator: NEXON RED Corp. ((주)넥슨 레드)',
+    creditSub: 'This is a non-commercial fan tribute project inspired by Special Soldier. All original IP and asset rights belong to NEXON RED Corp.',
+    lobbyCreditBadge: '© NEXON RED Corp. ((주)넥슨 레드) · Original: Special Soldier',
+    setCreditHtml: 'Original: Special Soldier · Creator: NEXON RED Corp. ((주)넥슨 레드)<br>Non-Commercial Fan Tribute Project',
     pcBtn: '🖥️ PC Mode',
     mobileBtn: '📱 Mobile Mode',
     setBtn: '⚙️ Settings',
@@ -551,6 +585,10 @@ const I18N = {
     pcDesc: '全屏 · 鼠标瞄准 · WASD 移动<br>1~3 武器 · R 换弹 · G 手雷',
     mobileName: '移动端模式',
     mobileDesc: '全屏 · 虚拟摇杆 · 滑动视角<br>触屏开火与快捷操作键',
+    creditMain: '原作：《特种士兵》(Special Soldier) · 原作者：NEXON RED Corp. ((주)넥슨 레드)',
+    creditSub: '本作为致敬《特种士兵》的非营利粉丝同人项目，所有原作知识产权及素材权利均归 NEXON RED Corp. 所有。',
+    lobbyCreditBadge: '© NEXON RED Corp. ((주)넥슨 레드) · 原作：特种士兵',
+    setCreditHtml: '原作：特种士兵 · 原作者：NEXON RED Corp. ((주)넥슨 레드)<br>非营利粉丝致敬项目',
     pcBtn: '🖥️ PC 模式',
     mobileBtn: '📱 移动端模式',
     setBtn: '⚙️ 设置',
@@ -642,6 +680,10 @@ const I18N = {
     pcDesc: '全画面 · マウス照準 · WASD 移動<br>1~3 武器 · R リロード · G 手榴弾',
     mobileName: 'モバイル モード',
     mobileDesc: '全画面 · 仮想スティック · 画面ドラッグ<br>タッチ射撃と専用アクションボタン',
+    creditMain: '原作：スペシャルソルジャー (Special Soldier) · 原作者：NEXON RED Corp. ((주)넥슨 레드)',
+    creditSub: '本作は「スペシャルソルジャー」への敬意を込めた非営利ファン作品であり、原作IPおよび素材の権利は NEXON RED Corp. に帰属します。',
+    lobbyCreditBadge: '© NEXON RED Corp. ((주)넥슨 레드) · 原作：スペシャルソルジャー',
+    setCreditHtml: '原作：スペシャルソルジャー · 原作者：NEXON RED Corp. ((주)넥슨 레드)<br>非営利ファン・トリビュート作品',
     pcBtn: '🖥️ PC モード',
     mobileBtn: '📱 モバイル モード',
     setBtn: '⚙️ 設定',
@@ -810,6 +852,12 @@ function applyLanguage(lang) {
   document.getElementById('pc-card-desc').innerHTML = d.pcDesc;
   document.getElementById('mobile-card-name').innerText = d.mobileName;
   document.getElementById('mobile-card-desc').innerHTML = d.mobileDesc;
+
+  document.getElementById('load-credit-main').innerText = d.creditMain;
+  document.getElementById('load-credit-sub').innerText = d.creditSub;
+  document.getElementById('lobby-credit-badge').innerText = d.lobbyCreditBadge;
+  document.getElementById('set-credit-txt').innerHTML = d.setCreditHtml;
+  document.getElementById('end-credit-txt').innerText = d.creditMain;
 
   document.getElementById('open-set-btn').innerText = d.setBtn;
   document.getElementById('lbl-lang').innerText = d.lblLang;

@@ -156,17 +156,17 @@
   <!-- 1. 플랫폼 선택 화면 -->
   <div id="loading-screen" class="overlay">
     <div class="title">SPECIAL SOLDIER 3D</div>
-    <div class="subtitle">플레이할 환경을 선택하면 오디오와 전장이 준비됩니다</div>
+    <div class="subtitle">플레이할 환경을 선택하면 전체화면과 오디오가 준비됩니다</div>
     <div class="platform-grid">
       <div id="pick-pc-btn" class="platform-card">
         <div class="platform-icon">🖥️</div>
         <div class="platform-name">PC 모드</div>
-        <div class="platform-desc">마우스 조준 · WASD 이동<br>1~3 무기 · R 재장전 · G 수류탄</div>
+        <div class="platform-desc">전체화면 · 마우스 조준 · WASD 이동<br>1~3 무기 · R 재장전 · G 수류탄</div>
       </div>
       <div id="pick-mobile-btn" class="platform-card">
         <div class="platform-icon">📱</div>
         <div class="platform-name">모바일 모드</div>
-        <div class="platform-desc">가상 조이스틱 · 화면 드래그 시점<br>터치 사격 및 전용 액션 버튼</div>
+        <div class="platform-desc">전체화면 · 가상 조이스틱 · 화면 드래그<br>터치 사격 및 전용 액션 버튼</div>
       </div>
     </div>
   </div>
@@ -408,6 +408,15 @@ const pState = {
 };
 
 function isMobileMode() { return platformMode === 'mobile'; }
+
+function requestAppFullscreen() {
+  try {
+    const rootEl = document.documentElement;
+    if (!document.fullscreenElement && rootEl.requestFullscreen) {
+      rootEl.requestFullscreen().catch(() => {});
+    }
+  } catch (_) {}
+}
 
 function setBgmStatus(text, color = '#38bdf8') {
   const el = document.getElementById('bgm-status-badge');
@@ -1188,6 +1197,7 @@ function applyLobbyMode() {
 }
 
 function enterLobbyWithPlatform(mode) {
+  requestAppFullscreen();
   platformMode = mode;
   ensureAudioContext();
   preloadAllSoundFiles();
@@ -1202,6 +1212,7 @@ function enterLobbyWithPlatform(mode) {
 document.getElementById('pick-pc-btn').onclick = () => enterLobbyWithPlatform('pc');
 document.getElementById('pick-mobile-btn').onclick = () => enterLobbyWithPlatform('mobile');
 document.getElementById('platform-switch-btn').onclick = () => {
+  requestAppFullscreen();
   platformMode = isMobileMode() ? 'pc' : 'mobile';
   updatePlatformUi();
 };
@@ -2236,6 +2247,7 @@ function loop() {
 loop();
 
 document.getElementById('start-match-btn').onclick = () => {
+  requestAppFullscreen();
   stopBgm();
   pauseModal.style.display = 'none'; settingsModal.style.display = 'none';
   document.getElementById('lobby-screen').style.display = 'none';

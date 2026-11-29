@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" href="data:image/x-icon;," />
   <title>3D Tactical FPS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
@@ -396,7 +397,7 @@
   <script>
     const RESPAWN_SECONDS = 3.0;
 
-    // 업로드된 myinstants MP3 파일 매핑 (snowBgm은 눈싸움/설원 모드 전용 BGM)
+    // 업로드된 MP3 파일 매핑 (snowBgm은 눈싸움/설원 모드 전용 BGM)
     const SOUND_FILES = {
       bgm1: 'myinstants.mp3',
       bgm2: 'myinstants-4.mp3',
@@ -425,6 +426,16 @@
 
     function getCurrentBgmKey() {
       return isSnowFight() ? 'snowBgm' : lobbyBgmKey;
+    }
+
+    function safePointerLock() {
+      if (isMobileMode() || !renderer.domElement.requestPointerLock) return;
+      try {
+        const res = renderer.domElement.requestPointerLock();
+        if (res && typeof res.catch === 'function') {
+          res.catch(() => {});
+        }
+      } catch (_) {}
     }
 
     const DICT = {
@@ -481,24 +492,9 @@
     function requestAppFullscreen() {
       const el = document.documentElement;
       if (!document.fullscreenElement && el.requestFullscreen) {
-        el.requestFullscreen().catch(() => {});
+        const res = el.requestFullscreen();
+        if (res && typeof res.catch === 'function') res.catch(() => {});
       }
-    }
-
-    function getAudioInstance(key, loop = false) {
-      if (!cfg.voice) return null;
-      const src = SOUND_FILES[key];
-      if (!src) return null;
-      if (!audioCache[src]) {
-        const a = new Audio(src);
-        a.preload = 'auto';
-        a.addEventListener('error', () => {});
-        audioCache[src] = a;
-      }
-      const inst = audioCache[src].cloneNode(true);
-      inst.loop = loop;
-      inst.volume = loop ? 0.35 : 0.65;
-      return inst;
     }
 
     function preloadAllSoundFiles() {
@@ -514,8 +510,11 @@
 
     function playOneShotAudio(key) {
       if (!cfg.voice) return;
-      const inst = getAudioInstance(key, false);
-      if (inst) inst.play().catch(() => {});
+      const src = SOUND_FILES[key];
+      if (!src) return;
+      const inst = new Audio(src);
+      inst.volume = 0.65;
+      inst.play().catch(() => {});
     }
 
     function stopBgm() {
@@ -528,13 +527,18 @@
 
     function startBgm(key) {
       if (!cfg.voice) { stopBgm(); return; }
+      const src = SOUND_FILES[key];
+      if (!src) return;
       if (activeBgmKey === key && currentBgmAudio && !currentBgmAudio.paused) return;
       stopBgm();
-      const inst = getAudioInstance(key, true);
-      if (!inst) return;
+      const inst = new Audio(src);
+      inst.loop = true;
+      inst.volume = 0.35;
       currentBgmAudio = inst;
       activeBgmKey = key;
-      inst.play().catch(() => {});
+      inst.play().catch(err => {
+        console.warn('BGM play error:', key, src, err);
+      });
     }
 
     function playGunFireSfx() { playOneShotAudio('gunshot'); }
@@ -1093,6 +1097,7 @@
       state = 'LOBBY';
       applyLobbyMode();
       applyLanguage(cfg.lang);
+      stopBgm();
       startBgm(getCurrentBgmKey());
     }
 
@@ -1119,12 +1124,18 @@
       mapName = b.dataset.map;
       updateBgmDesc();
       if (state === 'LOBBY') applyLobbyMode();
-      if (state === 'LOBBY' || state === 'PLAY') startBgm(getCurrentBgmKey());
+      if (state === 'LOBBY' || state === 'PLAY') {
+        stopBgm();
+        startBgm(getCurrentBgmKey());
+      }
     });
     bindBtns('bgm-group', b => {
       lobbyBgmKey = b.dataset.bgm;
       updateBgmDesc();
-      if (state === 'LOBBY' || state === 'PLAY') startBgm(getCurrentBgmKey());
+      if (state === 'LOBBY' || state === 'PLAY') {
+        stopBgm();
+        startBgm(getCurrentBgmKey());
+      }
     });
     bindBtns('p-group', b => {
       loadout.p = b.dataset.w; syncLobbyGun();
@@ -1170,14 +1181,16 @@
       state = 'PAUSE'; firing = false; pState.ads = false; muzzleLight.intensity = 0; held = {};
       updatePlatformUi();
       pauseModal.style.display = 'flex';
-      if (!isMobileMode() && document.pointerLockElement === renderer.domElement) document.exitPointerLock();
+      if (!isMobileMode() && document.pointerLockElement === renderer.domElement && document.exitPointerLock) {
+        try { document.exitPointerLock(); } catch (_) {}
+      }
     }
 
     function closePauseMenu(lockPointer = true) {
       pauseModal.style.display = 'none';
       if (state === 'PAUSE') {
         state = 'PLAY'; lastT = performance.now(); updatePlatformUi();
-        if (!isMobileMode() && lockPointer && renderer.domElement.requestPointerLock) renderer.domElement.requestPointerLock();
+        if (!isMobileMode() && lockPointer) safePointerLock();
       }
     }
 
@@ -1189,9 +1202,12 @@
       document.getElementById('lobby-screen').style.display = 'flex';
       firing = false; pState.ads = false; muzzleLight.intensity = 0; held = {};
       state = 'LOBBY';
-      if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
+      if (document.pointerLockElement === renderer.domElement && document.exitPointerLock) {
+        try { document.exitPointerLock(); } catch (_) {}
+      }
       applyLobbyMode();
       applyLanguage(cfg.lang);
+      stopBgm();
       startBgm(getCurrentBgmKey());
     }
 
@@ -1212,7 +1228,10 @@
       this.innerText = cfg.voice ? 'ON' : 'OFF';
       this.classList.toggle('active', cfg.voice);
       if (!cfg.voice) stopBgm();
-      else if (state === 'LOBBY' || state === 'PLAY') startBgm(getCurrentBgmKey());
+      else if (state === 'LOBBY' || state === 'PLAY') {
+        stopBgm();
+        startBgm(getCurrentBgmKey());
+      }
     };
     document.getElementById('sens-range').oninput = function() {
       cfg.sens = parseFloat(this.value);
@@ -1614,7 +1633,9 @@
       state = 'END'; pauseModal.style.display = 'none'; settingsModal.style.display = 'none';
       muzzleLight.intensity = 0; document.getElementById('death-respawn-box').style.display = 'none';
       stopBgm();
-      if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
+      if (document.pointerLockElement === renderer.domElement && document.exitPointerLock) {
+        try { document.exitPointerLock(); } catch (_) {}
+      }
       document.getElementById('hud').style.display = 'none';
       document.getElementById('end-screen').style.display = 'flex';
       updatePlatformUi();
@@ -1653,8 +1674,9 @@
     });
     document.addEventListener('mousedown', e => {
       if (isMobileMode() || state !== 'PLAY' || pState.downTimer > 0) return;
-      if (document.pointerLockElement !== renderer.domElement && renderer.domElement.requestPointerLock) {
-        renderer.domElement.requestPointerLock(); return;
+      if (document.pointerLockElement !== renderer.domElement) {
+        safePointerLock();
+        return;
       }
       if (e.button === 0) { firing = true; fireCurrent(); }
       else if (e.button === 2) pState.ads = true;
@@ -2188,8 +2210,9 @@
       state = 'PLAY'; lastT = performance.now();
       updatePlatformUi();
 
+      stopBgm();
       startBgm(getCurrentBgmKey());
-      if (!isMobileMode() && renderer.domElement.requestPointerLock) renderer.domElement.requestPointerLock();
+      safePointerLock();
     };
 
     document.getElementById('lobby-return-btn').onclick = goToLobbyMenu;
